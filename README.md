@@ -142,7 +142,9 @@ Feel free to contribute improvements:
 
 ## Play
 use this line in your terminal and play.
-E:\AI_Lab_Project-finalUI\.venv\Scripts\python.exe E:\AI_Lab_Project-finalUI\main.py
+cd E:\AI_Lab_Project-finalUI
+.\.venv\Scripts\activate
+python main.py
 
 ## 📄 License
 
