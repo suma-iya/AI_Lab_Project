@@ -41,18 +41,24 @@ class ScoreBasedGameTk:
         self.root.bind('<Key-W>', lambda e: self.make_player_move(1))
         self.root.bind('<Key-d>', lambda e: self.make_player_move(2))        # D for Right
         self.root.bind('<Key-D>', lambda e: self.make_player_move(2))
+        self.root.bind('<Key-s>', lambda e: self.make_player_move(3))        # S for Back
+        self.root.bind('<Key-S>', lambda e: self.make_player_move(3))
         self.root.bind('<Left>', lambda e: self.make_player_move(0))         # Arrow keys
         self.root.bind('<Up>', lambda e: self.make_player_move(1))
         self.root.bind('<Right>', lambda e: self.make_player_move(2))
+        self.root.bind('<Down>', lambda e: self.make_player_move(3))
         self.root.bind('<Key-1>', lambda e: self.make_player_move(0))        # Number keys
         self.root.bind('<Key-2>', lambda e: self.make_player_move(1))
         self.root.bind('<Key-3>', lambda e: self.make_player_move(2))
+        self.root.bind('<Key-4>', lambda e: self.make_player_move(3))
         self.root.bind('<Key-r>', lambda e: self.restart_game())             # R for restart
         self.root.bind('<Key-R>', lambda e: self.restart_game())
         self.root.bind('<F5>', lambda e: self.restart_game())                # F5 for restart
         self.root.bind('<Key-h>', lambda e: self.set_strategy('heuristic'))  # H for heuristic
         self.root.bind('<Key-f>', lambda e: self.set_strategy('fuzzy'))      # F for fuzzy
         self.root.bind('<Key-v>', lambda e: self.set_strategy('adversarial')) # V for adversarial
+        self.root.bind('<Key-m>', lambda e: self.set_strategy('minimax'))    # M for minimax
+        self.root.bind('<Key-p>', lambda e: self.set_strategy('pathfinding')) # P for pathfinding
         
         # Focus on root for keyboard events
         self.root.focus_set()
@@ -120,7 +126,9 @@ class ScoreBasedGameTk:
         strategy_info = [
             ('heuristic', 'Heuristic Search', '🎯', self.colors['success']),
             ('adversarial', 'Adversarial Search', '⚔️', self.colors['danger']),
-            ('fuzzy', 'Fuzzy Logic', '🧠', self.colors['secondary'])
+            ('fuzzy', 'Fuzzy Logic', '🧠', self.colors['secondary']),
+            ('minimax', 'Minimax AI', '♟️', self.colors['warning']),
+            ('pathfinding', 'Pathfinding AI', '🗺️', self.colors['accent'])
         ]
         
         for key, text, emoji, color in strategy_info:
@@ -148,10 +156,13 @@ class ScoreBasedGameTk:
             "A/← : Move Left",
             "W/↑ : Move Forward", 
             "D/→ : Move Right",
+            "S/↓ : Move Back",
             "R/F5 : Restart Game",
             "H : Heuristic AI",
             "F : Fuzzy Logic AI",
-            "V : Adversarial AI"
+            "V : Adversarial AI",
+            "M : Minimax AI",
+            "P : Pathfinding AI"
         ]
         
         for control in controls_text:
@@ -219,7 +230,8 @@ class ScoreBasedGameTk:
         self.move_status = []
         move_info = [('⬅️ LEFT (A/←)', self.colors['danger']), 
                     ('⬆️ FORWARD (W/↑)', self.colors['success']), 
-                    ('➡️ RIGHT (D/→)', self.colors['primary'])]
+                    ('➡️ RIGHT (D/→)', self.colors['primary']),
+                    ('⬇️ BACK (S/↓)', self.colors['warning'])]
         
         for i, (text, color) in enumerate(move_info):
             frame = tk.Frame(moves_display, bg=self.colors['surface'])
@@ -414,8 +426,12 @@ class ScoreBasedGameTk:
                     btn.config(bg=self.colors['success'], activebackground=self.colors['success'])
                 elif key == 'adversarial':
                     btn.config(bg=self.colors['danger'], activebackground=self.colors['danger'])
-                else:  # fuzzy
+                elif key == 'fuzzy':
                     btn.config(bg=self.colors['secondary'], activebackground=self.colors['secondary'])
+                elif key == 'minimax':
+                    btn.config(bg=self.colors['warning'], activebackground=self.colors['warning'])
+                else:  # pathfinding
+                    btn.config(bg=self.colors['accent'], activebackground=self.colors['accent'])
                 btn.config(relief=tk.RAISED, bd=4)
             else:
                 # Inactive strategies - muted

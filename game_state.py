@@ -77,7 +77,7 @@ class GameState:
         return bonus_cells
     
     def get_available_moves(self, position: Tuple[int, int]) -> List[int]:
-        """Get available moves for a position (0=left, 1=forward, 2=right)."""
+        """Get available moves for a position (0=left, 1=forward, 2=right, 3=back)."""
         row, col = position
         moves = []
         
@@ -90,6 +90,9 @@ class GameState:
         # Right move
         if col < self.width - 1:
             moves.append(2)
+        # Back move (down one row)
+        if row < self.height - 1:
+            moves.append(3)
             
         return moves
     
@@ -129,6 +132,10 @@ class GameState:
         self.player_score += 1
         self.player_pos = new_pos
         
+        # Apply penalty if opponent has finished and we're moving towards finish
+        penalty = self.apply_penalty_for_moving_towards_finish("player", move)
+        self.player_score += penalty
+        
         # Check for bonus collection
         bonus_points = self._check_bonus_collection(new_pos, "player")
         if bonus_points > 0:
@@ -145,10 +152,11 @@ class GameState:
         return {
             "success": True,
             "hit_obstacle": False,
-            "score_change": 1 + bonus_points,
+            "score_change": 1 + bonus_points + penalty,
             "new_position": new_pos,
             "new_score": self.player_score,
-            "bonus_collected": bonus_points
+            "bonus_collected": bonus_points,
+            "penalty_applied": penalty
         }
     
     def move_ai(self, move: int) -> Dict:
@@ -186,6 +194,10 @@ class GameState:
         self.ai_score += 1
         self.ai_pos = new_pos
         
+        # Apply penalty if opponent has finished and we're moving towards finish
+        penalty = self.apply_penalty_for_moving_towards_finish("ai", move)
+        self.ai_score += penalty
+        
         # Check for bonus collection
         bonus_points = self._check_bonus_collection(new_pos, "ai")
         if bonus_points > 0:
@@ -202,10 +214,11 @@ class GameState:
         return {
             "success": True,
             "hit_obstacle": False,
-            "score_change": 1 + bonus_points,
+            "score_change": 1 + bonus_points + penalty,
             "new_position": new_pos,
             "new_score": self.ai_score,
-            "bonus_collected": bonus_points
+            "bonus_collected": bonus_points,
+            "penalty_applied": penalty
         }
     
     def _calculate_new_position(self, row: int, col: int, move: int) -> Tuple[int, int]:
@@ -216,9 +229,12 @@ class GameState:
         elif move == 1:  # Forward
             new_col = col
             new_row = max(0, row - 1)
-        else:  # Right
+        elif move == 2:  # Right
             new_col = min(self.width - 1, col + 1)
             new_row = row
+        else:  # Back (move == 3)
+            new_col = col
+            new_row = min(self.height - 1, row + 1)
         
         return (new_row, new_col)
     
@@ -245,15 +261,33 @@ class GameState:
         if who == "player":
             if self.player_finished_at_moves is None and self.player_pos[0] == self.finish_row:
                 self.player_finished_at_moves = self.player_moves_taken
-                # End immediately when any player reaches finish
-                self.game_over = True
-                self.winner = self._compute_winner()
         else:
             if self.ai_finished_at_moves is None and self.ai_pos[0] == self.finish_row:
                 self.ai_finished_at_moves = self.ai_moves_taken
-                # End immediately when any player reaches finish
-                self.game_over = True
-                self.winner = self._compute_winner()
+    
+    def has_player_finished(self, who: str) -> bool:
+        """Check if a player has reached the finishing line."""
+        if who == "player":
+            return self.player_finished_at_moves is not None
+        else:
+            return self.ai_finished_at_moves is not None
+    
+    def apply_penalty_for_moving_towards_finish(self, who: str, move: int) -> int:
+        """Apply penalty points for moving towards finish when opponent has finished."""
+        if who == "player":
+            if not self.has_player_finished("ai"):
+                return 0
+            # AI has finished, player loses points for moving towards finish
+            if move == 1:  # Forward move towards finish
+                return -1  # Lose 1 point for each step towards finish
+        else:
+            if not self.has_player_finished("player"):
+                return 0
+            # Player has finished, AI loses points for moving towards finish
+            if move == 1:  # Forward move towards finish
+                return -1  # Lose 1 point for each step towards finish
+        # No penalty for left, right, or back moves
+        return 0
 
     def _compute_winner(self) -> str:
         """Compute winner by highest score; tie-break by fewest moves to finish."""
@@ -329,9 +363,12 @@ class GameState:
             elif move == 0:  # Left
                 check_row = new_row
                 check_col = max(0, new_col - i)
-            else:  # Right
+            elif move == 2:  # Right
                 check_row = new_row
                 check_col = min(self.width - 1, new_col + i)
+            else:  # Back (move == 3)
+                check_row = min(self.height - 1, new_row + i)
+                check_col = new_col
             
             if self.grid[check_row, check_col] == 1:
                 obstacles += 1
@@ -364,6 +401,33 @@ class GameState:
             if i not in self.collected_bonuses:
                 available.append((row, col, points))
         return available
+    
+    def get_shortest_path_to_finish(self, position: Tuple[int, int]) -> int:
+        """Get the shortest path direction to finish line, considering obstacles."""
+        row, col = position
+        if row <= self.finish_row:
+            return 1  # Already at or past finish line, move forward
+        
+        # Check if forward move is blocked
+        forward_pos = self._calculate_new_position(row, col, 1)
+        if self.grid[forward_pos[0], forward_pos[1]] == 1:
+            # Forward is blocked, check left and right for alternative paths
+            left_pos = self._calculate_new_position(row, col, 0)
+            right_pos = self._calculate_new_position(row, col, 2)
+            
+            # Prefer the side that gets us closer to finish line
+            if self.grid[left_pos[0], left_pos[1]] == 0 and self.grid[right_pos[0], right_pos[1]] == 1:
+                return 0  # Left is clear
+            elif self.grid[right_pos[0], right_pos[1]] == 0 and self.grid[left_pos[0], left_pos[1]] == 1:
+                return 2  # Right is clear
+            elif self.grid[left_pos[0], left_pos[1]] == 0 and self.grid[right_pos[0], right_pos[1]] == 0:
+                # Both sides clear, choose randomly or based on some heuristic
+                return 0 if col < self.width // 2 else 2
+            else:
+                # All directions blocked, try to move away from obstacles
+                return 3  # Back move as last resort
+        
+        return 1  # Forward is clear
     
     def switch_turn(self):
         """Switch to the other player's turn."""
