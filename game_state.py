@@ -250,9 +250,20 @@ class GameState:
     def _check_game_end(self):
         """Check if game should end and determine winner with tie-breaker."""
         both_out_of_turns = False  # Infinite moves disable turn-based ending
-        both_finished = (self.player_finished_at_moves is not None) and (self.ai_finished_at_moves is not None)
+        player_finished = self.player_finished_at_moves is not None
+        ai_finished = self.ai_finished_at_moves is not None
+        both_finished = player_finished and ai_finished
 
+        # End immediately if both have finished (original rule)
         if both_out_of_turns or both_finished:
+            self.game_over = True
+            self.winner = self._compute_winner()
+            return
+
+        # New rule: if at least one player has finished, end after the current round completes
+        # A round is complete when both players have taken the same number of moves
+        at_least_one_finished = player_finished or ai_finished
+        if at_least_one_finished and (self.player_moves_taken == self.ai_moves_taken):
             self.game_over = True
             self.winner = self._compute_winner()
 

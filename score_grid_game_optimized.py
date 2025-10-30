@@ -11,15 +11,14 @@ import heapq
 pygame.init()
 
 # Constants
-WINDOW_WIDTH = 1200  # Reduced width since we removed the log panel
+WINDOW_WIDTH = 1200
 WINDOW_HEIGHT = 900
 GRID_COLS = 15
-GRID_ROWS = 20  # More vertical space for climbing
+GRID_ROWS = 20
 CELL_SIZE = 40
 GRID_WIDTH = GRID_COLS * CELL_SIZE
 GRID_HEIGHT = GRID_ROWS * CELL_SIZE
 SIDEBAR_WIDTH = 250
-# Removed LOG_WIDTH constant
 
 # Colors
 WHITE = (255, 255, 255)
@@ -65,16 +64,15 @@ class GameLogger:
         print(entry)
 
 class OptimalAI:
-    """Optimal AI using adversarial search with minimax"""
+    """Optimal AI using adversarial search with minimax and alpha-beta pruning"""
     
     def __init__(self, game):
         self.game = game
         self.transposition_table = {}
-        self.max_depth = 6
+        self.max_depth = 4  # FIXED: Reduced from 6 for better performance
         
     def get_valid_moves(self, pos, is_ai=False):
-        """Get valid climbing moves from position (can't move down in climbing game)"""
-        # If the player/AI has already finished, no valid moves
+        """Get valid climbing moves from position"""
         if (is_ai and self.game.ai_finished) or (not is_ai and self.game.player_finished):
             return []
             
@@ -83,7 +81,7 @@ class OptimalAI:
         
         # Up (primary climbing direction)
         if y > 0 and not self.game.is_obstacle(x, y - 1):
-            moves.append((x, y - 1, 'UP', 3))  # Higher priority for up
+            moves.append((x, y - 1, 'UP', 3))
             
         # Left
         if x > 0 and not self.game.is_obstacle(x - 1, y):
@@ -100,119 +98,192 @@ class OptimalAI:
         # Diagonal up-right
         if x < GRID_COLS - 1 and y > 0 and not self.game.is_obstacle(x + 1, y - 1):
             moves.append((x + 1, y - 1, 'UP-RIGHT', 2))
-            
+        
+        # Sort by priority for better alpha-beta pruning
+        moves.sort(key=lambda m: m[3], reverse=True)
         return moves
     
-    def evaluate_position(self, ai_pos, player_pos, ai_score, player_score, ai_finished, player_finished):
-        """Evaluate game state for minimax with adversarial scoring"""
+    def evaluate_position(self, ai_pos, player_pos, ai_score, player_score, 
+                         ai_finished, player_finished, bonuses_dict):
+        """Evaluate game state - FIXED: More accurate heuristics"""
+        
         # Check win conditions
         if ai_finished and ai_score >= self.game.winning_score:
-            return 10000 + ai_score - player_score
+            return 10000 + (ai_score - player_score) * 10
         if player_finished and player_score >= self.game.winning_score:
-            return -10000 + ai_score - player_score
+            return -10000 + (ai_score - player_score) * 10
             
-        # Score difference (primary factor)
+        # Score difference (weighted heavily)
         score_diff = (ai_score - player_score) * 100
         
         # Height advantage (closer to top is better)
-        height_diff = (player_pos[1] - ai_pos[1]) * 50
+        ai_height = GRID_ROWS - ai_pos[1]
+        player_height = GRID_ROWS - player_pos[1]
+        height_diff = (ai_height - player_height) * 50
         
         # Distance to finish
         ai_dist_to_top = ai_pos[1]
         player_dist_to_top = player_pos[1]
         dist_advantage = (player_dist_to_top - ai_dist_to_top) * 30
         
-        # Bonus collection potential
+        # Bonus collection potential - FIXED: Use snapshot of bonuses
         bonus_value = 0
-        for (bx, by), value in self.game.bonuses.items():
-            # Only consider bonuses above current position (climbable)
-            if by < ai_pos[1]:
-                dist = abs(ai_pos[0] - bx) + abs(ai_pos[1] - by)
-                bonus_value += value * 10 / (dist + 1)
+        for (bx, by), value in bonuses_dict.items():
+            if by < ai_pos[1]:  # Bonuses above current position
+                dist_to_bonus = abs(ai_pos[0] - bx) + abs(ai_pos[1] - by)
+                bonus_value += value * 20 / (dist_to_bonus + 1)
         
-        # Path quality (check for clear path up)
+        # Path quality
         clear_path_bonus = 0
-        if not self.game.is_obstacle(ai_pos[0], ai_pos[1] - 1):
+        if ai_pos[1] > 0 and not self.game.is_obstacle(ai_pos[0], ai_pos[1] - 1):
             clear_path_bonus += 20
             
-        # Penalty for opponent finishing first
-        penalty_bonus = 0
-        if player_finished and not ai_finished:
-            penalty_bonus += 50  # Bonus for making opponent lose points
-        elif ai_finished and not player_finished:
-            penalty_bonus -= 30  # Penalty if we finished but opponent hasn't
+        # Penalty dynamics - FIXED: Align with actual game rules
+        penalty_factor = 0
+        if ai_finished and not player_finished:
+            penalty_factor -= 50  # Pressure on opponent moving after we finish
+        elif player_finished and not ai_finished:
+            penalty_factor += 50  # We're under pressure
             
-        return score_diff + height_diff + dist_advantage + bonus_value + clear_path_bonus + penalty_bonus
+        return score_diff + height_diff + dist_advantage + bonus_value + clear_path_bonus + penalty_factor
     
-    def minimax(self, ai_pos, player_pos, ai_score, player_score, ai_finished, player_finished, depth, is_maximizing, alpha=-float('inf'), beta=float('inf')):
-        """Minimax with alpha-beta pruning for adversarial play"""
-        # Terminal conditions
-        if depth >= self.max_depth or (ai_finished and player_finished):
-            return self.evaluate_position(ai_pos, player_pos, ai_score, player_score, ai_finished, player_finished)
+    def make_move_copy(self, ai_pos, player_pos, ai_score, player_score, 
+                       ai_finished, player_finished, new_pos, is_ai_moving, bonuses_dict):
+        """
+        FIXED: Properly simulate a move without modifying game state.
+        Returns: (new_ai_pos, new_player_pos, new_ai_score, new_player_score, 
+                  new_ai_finished, new_player_finished, new_bonuses)
+        """
+        new_bonuses = bonuses_dict.copy()
         
-        # Check if positions reached finish line
-        new_ai_finished = ai_finished or ai_pos[1] <= 0
-        new_player_finished = player_finished or player_pos[1] <= 0
+        if is_ai_moving:
+            new_ai_pos = new_pos
+            new_player_pos = player_pos
+            new_ai_score = ai_score + 1  # Base movement score
+            new_player_score = player_score
+            new_ai_finished = ai_finished or new_pos[1] == 0
+            new_player_finished = player_finished
+            
+            # Check bonus collection
+            if new_pos in new_bonuses:
+                new_ai_score += new_bonuses[new_pos]
+                del new_bonuses[new_pos]
+            
+            # Apply penalty if opponent finished first
+            if player_finished and not ai_finished:
+                new_ai_score -= 1
+            
+            # Bonus for reaching top
+            if new_ai_finished and not ai_finished:
+                new_ai_score += 10
+        else:
+            new_ai_pos = ai_pos
+            new_player_pos = new_pos
+            new_ai_score = ai_score
+            new_player_score = player_score + 1  # Base movement score
+            new_ai_finished = ai_finished
+            new_player_finished = player_finished or new_pos[1] == 0
+            
+            # Check bonus collection
+            if new_pos in new_bonuses:
+                new_player_score += new_bonuses[new_pos]
+                del new_bonuses[new_pos]
+            
+            # Apply penalty if opponent finished first
+            if ai_finished and not player_finished:
+                new_player_score -= 1
+            
+            # Bonus for reaching top
+            if new_player_finished and not player_finished:
+                new_player_score += 10
+        
+        return (new_ai_pos, new_player_pos, new_ai_score, new_player_score, 
+                new_ai_finished, new_player_finished, new_bonuses)
+    
+    def minimax(self, ai_pos, player_pos, ai_score, player_score, 
+                ai_finished, player_finished, depth, is_maximizing, 
+                alpha, beta, bonuses_dict):
+        """
+        FIXED: Proper minimax with both players simulated correctly.
+        - Correctly simulates player moves in the minimizing phase
+        - Properly updates bonus dictionary
+        - Correctly tracks finished states for both players
+        """
+        
+        # Terminal conditions
+        if depth >= self.max_depth:
+            return self.evaluate_position(ai_pos, player_pos, ai_score, player_score, 
+                                        ai_finished, player_finished, bonuses_dict)
+        
+        # If both finished, evaluate
+        if ai_finished and player_finished:
+            return self.evaluate_position(ai_pos, player_pos, ai_score, player_score, 
+                                        ai_finished, player_finished, bonuses_dict)
         
         if is_maximizing:
+            # AI's turn (maximizing)
             max_eval = -float('inf')
             moves = self.get_valid_moves(ai_pos, is_ai=True)
             
+            if not moves:
+                # No valid moves, return current evaluation
+                return self.evaluate_position(ai_pos, player_pos, ai_score, player_score, 
+                                            ai_finished, player_finished, bonuses_dict)
+            
             for new_x, new_y, direction, priority in moves:
-                # Calculate new score with penalty if opponent finished
-                new_ai_score = ai_score + 1
-                if player_finished and not new_ai_finished:
-                    new_ai_score -= 1  # Penalty for moving when opponent finished
+                # FIXED: Use make_move_copy to simulate move properly
+                (sim_ai_pos, sim_player_pos, sim_ai_score, sim_player_score,
+                 sim_ai_finished, sim_player_finished, sim_bonuses) = self.make_move_copy(
+                    ai_pos, player_pos, ai_score, player_score,
+                    ai_finished, player_finished, (new_x, new_y), True, bonuses_dict)
                 
-                # Check bonus collection
-                if (new_x, new_y) in self.game.bonuses:
-                    new_ai_score += self.game.bonuses[(new_x, new_y)]
+                # Recurse to player's turn
+                eval_score = self.minimax(sim_ai_pos, sim_player_pos, sim_ai_score, sim_player_score,
+                                         sim_ai_finished, sim_player_finished, depth + 1, False,
+                                         alpha, beta, sim_bonuses)
                 
-                # Check if this move finishes the game for AI
-                move_ai_finished = new_ai_finished or new_y <= 0
-                
-                eval = self.minimax((new_x, new_y), player_pos, new_ai_score, player_score, 
-                                   move_ai_finished, player_finished, depth + 1, False, alpha, beta)
-                max_eval = max(max_eval, eval)
-                alpha = max(alpha, eval)
+                max_eval = max(max_eval, eval_score)
+                alpha = max(alpha, eval_score)
                 
                 if beta <= alpha:
-                    break
-                    
+                    break  # Beta cutoff
+            
             return max_eval
         else:
+            # Player's turn (minimizing)
             min_eval = float('inf')
             moves = self.get_valid_moves(player_pos, is_ai=False)
             
+            if not moves:
+                # No valid moves, return current evaluation
+                return self.evaluate_position(ai_pos, player_pos, ai_score, player_score, 
+                                            ai_finished, player_finished, bonuses_dict)
+            
             for new_x, new_y, direction, priority in moves:
-                # Calculate new score with penalty if opponent finished
-                new_player_score = player_score + 1
-                if ai_finished and not new_player_finished:
-                    new_player_score -= 1  # Penalty for moving when opponent finished
+                # FIXED: Use make_move_copy to simulate move properly
+                (sim_ai_pos, sim_player_pos, sim_ai_score, sim_player_score,
+                 sim_ai_finished, sim_player_finished, sim_bonuses) = self.make_move_copy(
+                    ai_pos, player_pos, ai_score, player_score,
+                    ai_finished, player_finished, (new_x, new_y), False, bonuses_dict)
                 
-                # Check bonus collection
-                if (new_x, new_y) in self.game.bonuses:
-                    new_player_score += self.game.bonuses[(new_x, new_y)]
+                # Recurse to AI's turn
+                eval_score = self.minimax(sim_ai_pos, sim_player_pos, sim_ai_score, sim_player_score,
+                                         sim_ai_finished, sim_player_finished, depth + 1, True,
+                                         alpha, beta, sim_bonuses)
                 
-                # Check if this move finishes the game for player
-                move_player_finished = new_player_finished or new_y <= 0
-                
-                eval = self.minimax(ai_pos, (new_x, new_y), ai_score, new_player_score, 
-                                   ai_finished, move_player_finished, depth + 1, True, alpha, beta)
-                min_eval = min(min_eval, eval)
-                beta = min(beta, eval)
+                min_eval = min(min_eval, eval_score)
+                beta = min(beta, eval_score)
                 
                 if beta <= alpha:
-                    break
-                    
+                    break  # Alpha cutoff
+            
             return min_eval
     
     def get_best_move(self):
-        """Get the optimal move using adversarial minimax"""
-        # If AI already finished, no move
+        """Get the optimal move using adversarial minimax - FIXED"""
         if self.game.ai_finished:
             return None
-            
+        
         ai_pos = self.game.ai_pos
         player_pos = self.game.player_pos
         
@@ -222,40 +293,32 @@ class OptimalAI:
         if not moves:
             self.game.logger.log("AI has no valid moves!", "AI")
             return None
-            
+        
         best_move = None
         best_score = -float('inf')
         move_evaluations = []
         
-        # Get current finished states
-        ai_finished = self.game.ai_finished
-        player_finished = self.game.player_finished
+        # Create a snapshot of current bonuses
+        bonuses_snapshot = self.game.bonuses.copy()
+        
+        # Check for immediate winning move
+        for new_x, new_y, direction, priority in moves:
+            if new_y == 0:  # Reached top
+                self.game.logger.log(f"WINNING MOVE FOUND: {direction}!", "AI")
+                return (new_x, new_y)
         
         # Evaluate each move with minimax
         for new_x, new_y, direction, priority in moves:
-            # Check for immediate win
-            if new_y <= 0:
-                self.game.logger.log(f"  WINNING MOVE FOUND: {direction}!", "AI")
-                return (new_x, new_y)
+            # Simulate the move
+            (sim_ai_pos, sim_player_pos, sim_ai_score, sim_player_score,
+             sim_ai_finished, sim_player_finished, sim_bonuses) = self.make_move_copy(
+                ai_pos, player_pos, self.game.ai_score, self.game.player_score,
+                self.game.ai_finished, self.game.player_finished, (new_x, new_y), True, bonuses_snapshot)
             
-            # Calculate new score with penalty if opponent finished
-            new_ai_score = self.game.ai_score + 1
-            if player_finished and not ai_finished:
-                new_ai_score -= 1  # Penalty for moving when opponent finished
-            
-            # Check bonus collection
-            if (new_x, new_y) in self.game.bonuses:
-                new_ai_score += self.game.bonuses[(new_x, new_y)]
-                
-            # Check if this move finishes the game for AI
-            move_ai_finished = ai_finished or new_y <= 0
-                
-            # Run minimax
-            score = self.minimax((new_x, new_y), player_pos, new_ai_score, 
-                                self.game.player_score, move_ai_finished, player_finished, 0, False)
-            
-            # Add priority bonus
-            score += priority * 10
+            # Run minimax from player's perspective
+            score = self.minimax(sim_ai_pos, sim_player_pos, sim_ai_score, sim_player_score,
+                                sim_ai_finished, sim_player_finished, 0, False,
+                                -float('inf'), float('inf'), sim_bonuses)
             
             move_evaluations.append((direction, score))
             
@@ -265,18 +328,18 @@ class OptimalAI:
         
         # Log decision
         move_evaluations.sort(key=lambda x: x[1], reverse=True)
-        self.game.logger.log(f"Move evaluations: {move_evaluations[:3]}", "STRATEGY")
+        self.game.logger.log(f"Top moves: {move_evaluations[:3]}", "STRATEGY")
         
         if best_move:
             direction = next((d for x, y, d, p in moves if (x, y) == best_move), "UNKNOWN")
             self.game.logger.log(f"AI chose: {direction} to ({best_move[0]}, {best_move[1]}) [score: {best_score:.1f}]", "AI")
-            
+        
         return best_move
 
 class WallClimbingGame:
     def __init__(self):
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
-        pygame.display.set_caption("Wall Climbing Game - Optimal AI")
+        pygame.display.set_caption("Wall Climbing Game - Optimal AI (FIXED)")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 36)
         self.small_font = pygame.font.Font(None, 24)
@@ -301,11 +364,15 @@ class WallClimbingGame:
         self.ai_score = 0
         self.turn_count = 0
         self.current_turn = 'player'
-        self.winning_score = 50  # First to reach top with 50+ points wins
+        self.winning_score = 50
         
         # Track who has finished
         self.player_finished = False
         self.ai_finished = False
+        
+        # Track number of moves taken
+        self.player_moves_taken = 0
+        self.ai_moves_taken = 0
         
         # Generate level
         self.obstacles = set()
@@ -320,7 +387,7 @@ class WallClimbingGame:
         self.bonuses.clear()
         
         # Create climbing wall with obstacles
-        for y in range(2, GRID_ROWS - 2):  # Don't block start or finish
+        for y in range(2, GRID_ROWS - 2):
             num_obstacles = random.randint(2, 4)
             for _ in range(num_obstacles):
                 x = random.randint(0, GRID_COLS - 1)
@@ -333,7 +400,6 @@ class WallClimbingGame:
             if random.random() < 0.3:
                 x = random.randint(0, GRID_COLS - 1)
                 if (x, y) not in self.obstacles:
-                    # Higher value bonuses near top
                     value = 5 if y < 5 else (3 if y < 10 else 2)
                     self.bonuses[(x, y)] = value
         
@@ -350,61 +416,58 @@ class WallClimbingGame:
             return False
         if (x, y) in self.obstacles:
             return False
-        # Players can occupy the same cell - removed restriction
         return True
     
     def handle_move(self, new_pos, is_ai=False):
         """Handle a climbing move with penalty system"""
         if is_ai:
-            # If AI already finished, don't move
             if self.ai_finished:
                 return
-                
+            
+            self.ai_moves_taken += 1
             old_pos = self.ai_pos
             self.ai_pos = new_pos
             
             # Check if reached top
             if new_pos[1] == 0:
-                if not self.ai_finished:  # Only mark as finished once
+                if not self.ai_finished:
                     self.ai_finished = True
-                    self.ai_score += 10  # Bonus for reaching top
+                    self.ai_score += 10
                     self.logger.log(f"AI REACHED THE TOP! +10 points! Total: {self.ai_score}", "WIN")
             else:
                 # Apply penalty if player finished and AI hasn't
                 if self.player_finished and not self.ai_finished:
-                    self.ai_score -= 1  # Penalty for moving when opponent finished
+                    self.ai_score -= 1
                     self.logger.log(f"AI penalized! -1 point (Player reached top first)", "PENALTY")
                 else:
-                    self.ai_score += 1  # Base climbing score
+                    self.ai_score += 1
                     
-            current = "AI"
             self.logger.log(f"AI climbed from ({old_pos[0]},{old_pos[1]}) to ({new_pos[0]},{new_pos[1]})", "CLIMB")
         else:
-            # If player already finished, don't move
             if self.player_finished:
                 return
-                
+            
+            self.player_moves_taken += 1
             old_pos = self.player_pos
             self.player_pos = new_pos
             
             # Check if reached top
             if new_pos[1] == 0:
-                if not self.player_finished:  # Only mark as finished once
+                if not self.player_finished:
                     self.player_finished = True
-                    self.player_score += 10  # Bonus for reaching top
+                    self.player_score += 10
                     self.logger.log(f"PLAYER REACHED THE TOP! +10 points! Total: {self.player_score}", "WIN")
             else:
                 # Apply penalty if AI finished and player hasn't
                 if self.ai_finished and not self.player_finished:
-                    self.player_score -= 1  # Penalty for moving when opponent finished
+                    self.player_score -= 1
                     self.logger.log(f"Player penalized! -1 point (AI reached top first)", "PENALTY")
                 else:
-                    self.player_score += 1  # Base climbing score
+                    self.player_score += 1
                     
-            current = "Player"
             self.logger.log(f"Player climbed from ({old_pos[0]},{old_pos[1]}) to ({new_pos[0]},{new_pos[1]})", "CLIMB")
         
-        # Check bonus collection (only if not already finished)
+        # Check bonus collection (only if not finished)
         if not (is_ai and self.ai_finished) and not (not is_ai and self.player_finished):
             if new_pos in self.bonuses:
                 value = self.bonuses[new_pos]
@@ -413,6 +476,7 @@ class WallClimbingGame:
                 else:
                     self.player_score += value
                 del self.bonuses[new_pos]
+                current = "AI" if is_ai else "Player"
                 self.logger.log(f"{current} collected {value} point bonus! Total: {self.ai_score if is_ai else self.player_score}", "BONUS")
     
     def check_winner(self):
@@ -425,7 +489,7 @@ class WallClimbingGame:
             self.logger.log(f"PLAYER WINS! Reached top with {self.player_score} points vs AI's {self.ai_score}", "WIN")
             return 'player'
         
-        # Also check if both finished (higher score wins)
+        # Check if both finished
         if self.ai_finished and self.player_finished:
             if self.ai_score > self.player_score:
                 self.logger.log(f"AI WINS! Both finished. Scores: AI {self.ai_score} vs Player {self.player_score}", "WIN")
@@ -435,6 +499,19 @@ class WallClimbingGame:
                 return 'player'
             else:
                 self.logger.log(f"TIE GAME! Both finished with {self.player_score} points", "WIN")
+                return 'tie'
+        
+        # If at least one finished and both have equal moves, end game
+        at_least_one_finished = self.ai_finished or self.player_finished
+        if at_least_one_finished and (self.player_moves_taken == self.ai_moves_taken):
+            if self.ai_score > self.player_score:
+                self.logger.log(f"AI WINS! Equal moves. Scores: AI {self.ai_score} vs Player {self.player_score}", "WIN")
+                return 'ai'
+            elif self.player_score > self.ai_score:
+                self.logger.log(f"PLAYER WINS! Equal moves. Scores: Player {self.player_score} vs AI {self.ai_score}", "WIN")
+                return 'player'
+            else:
+                self.logger.log(f"TIE GAME! Equal moves with {self.player_score} points", "WIN")
                 return 'tie'
         
         return None
@@ -500,7 +577,7 @@ class WallClimbingGame:
         text_rect = text.get_rect(center=(ax * CELL_SIZE + CELL_SIZE // 2, ay * CELL_SIZE + CELL_SIZE // 2))
         grid_surface.blit(text, text_rect)
         
-        # Position grid on screen (centered in the remaining space after sidebar)
+        # Position grid on screen
         grid_x = SIDEBAR_WIDTH + (WINDOW_WIDTH - SIDEBAR_WIDTH - GRID_WIDTH) // 2
         grid_y = (WINDOW_HEIGHT - GRID_HEIGHT) // 2
         self.screen.blit(grid_surface, (grid_x, grid_y))
@@ -522,7 +599,7 @@ class WallClimbingGame:
         self.screen.blit(text, (20, y_offset))
         y_offset += 30
         
-        # Heights (distance from bottom)
+        # Heights
         player_height = GRID_ROWS - self.player_pos[1]
         ai_height = GRID_ROWS - self.ai_pos[1]
         
@@ -543,6 +620,15 @@ class WallClimbingGame:
         y_offset += 30
         
         text = self.small_font.render(f"AI Score: {self.ai_score}", True, ai_color)
+        self.screen.blit(text, (20, y_offset))
+        y_offset += 30
+        
+        # Move counts
+        text = self.small_font.render(f"Your Moves: {self.player_moves_taken}", True, LIGHT_GRAY)
+        self.screen.blit(text, (20, y_offset))
+        y_offset += 25
+        
+        text = self.small_font.render(f"AI Moves: {self.ai_moves_taken}", True, LIGHT_GRAY)
         self.screen.blit(text, (20, y_offset))
         y_offset += 30
         
@@ -581,7 +667,7 @@ class WallClimbingGame:
         y_offset += 60
         
         # AI Strategy
-        text = self.small_font.render("AI: Adversarial Minimax", True, ORANGE)
+        text = self.small_font.render("AI: Minimax (FIXED)", True, ORANGE)
         self.screen.blit(text, (20, y_offset))
         y_offset += 40
         
@@ -644,14 +730,14 @@ class WallClimbingGame:
                         if event.key == pygame.K_UP and py > 0:
                             new_pos = (px, py - 1)
                         elif event.key == pygame.K_LEFT:
-                            if shift_pressed and px > 0 and py > 0:  # Diagonal up-left with Shift
+                            if shift_pressed and px > 0 and py > 0:
                                 new_pos = (px - 1, py - 1)
-                            elif px > 0:  # Regular left
+                            elif px > 0:
                                 new_pos = (px - 1, py)
                         elif event.key == pygame.K_RIGHT:
-                            if shift_pressed and px < GRID_COLS - 1 and py > 0:  # Diagonal up-right with Shift
+                            if shift_pressed and px < GRID_COLS - 1 and py > 0:
                                 new_pos = (px + 1, py - 1)
-                            elif px < GRID_COLS - 1:  # Regular right
+                            elif px < GRID_COLS - 1:
                                 new_pos = (px + 1, py)
                         elif event.key == pygame.K_SPACE:
                             self.logger.log("Player skipped turn", "CLIMB")
@@ -692,7 +778,6 @@ class WallClimbingGame:
             self.screen.fill(BLACK)
             self.draw_grid()
             self.draw_sidebar()
-            # Removed logger.draw(self.screen) - no more log panel in UI
             
             # Draw game over screen
             if game_over:
