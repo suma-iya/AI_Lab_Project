@@ -1,0 +1,15 @@
+=== Wall Climbing Game Log - 2025-10-30 21:55:22.689633 ===
+
+[21:55:22.689] [INFO] Wall Climbing Game initialized
+[21:55:22.689] [INFO] Level generated: 38 obstacles, 3 bonuses
+[21:55:22.689] [INFO] Game reset - Players start at bottom, climb to top!
+[21:55:25.271] [CLIMB] Player climbed from (5,19) to (6,19)
+[21:55:25.272] [AI] AI analyzing position (9, 19), Height: 1
+[21:55:25.277] [STRATEGY] Move evaluations: [('UP', 145.07936507936506), ('UP-LEFT', 135.07936507936506), ('UP-RIGHT', 135.07936507936506)]
+[21:55:25.277] [AI] AI chose: UP to (9, 18) [score: 145.1]
+[21:55:25.277] [CLIMB] AI climbed from (9,19) to (9,18)
+[21:55:27.053] [CLIMB] Player climbed from (6,19) to (7,19)
+[21:55:27.054] [AI] AI analyzing position (9, 18), Height: 2
+[21:55:27.063] [STRATEGY] Move evaluations: [('UP', 415.8333333333333), ('UP-LEFT', 405.8333333333333), ('UP-RIGHT', 405.8333333333333)]
+[21:55:27.064] [AI] AI chose: UP to (9, 17) [score: 415.8]
+[21:55:27.064] [CLIMB] AI climbed from (9,18) to (9,17)
