@@ -69,7 +69,7 @@ class OptimalAI:
     def __init__(self, game):
         self.game = game
         self.transposition_table = {}
-        self.max_depth = 4  # FIXED: Reduced from 6 for better performance
+        self.max_depth = 3  # Reduced for better performance with fixed depth
         
     def get_valid_moves(self, pos, is_ai=False):
         """Get valid climbing moves from position"""
@@ -159,7 +159,8 @@ class OptimalAI:
         if is_ai_moving:
             new_ai_pos = new_pos
             new_player_pos = player_pos
-            new_ai_score = ai_score + 1  # Base movement score
+            # Always give 1 point for movement, including to finish line
+            new_ai_score = ai_score + 1
             new_player_score = player_score
             new_ai_finished = ai_finished or new_pos[1] == 0
             new_player_finished = player_finished
@@ -172,15 +173,12 @@ class OptimalAI:
             # Apply penalty if opponent finished first
             if player_finished and not ai_finished:
                 new_ai_score -= 1
-            
-            # Bonus for reaching top
-            if new_ai_finished and not ai_finished:
-                new_ai_score += 10
         else:
             new_ai_pos = ai_pos
             new_player_pos = new_pos
             new_ai_score = ai_score
-            new_player_score = player_score + 1  # Base movement score
+            # Always give 1 point for movement, including to finish line
+            new_player_score = player_score + 1
             new_ai_finished = ai_finished
             new_player_finished = player_finished or new_pos[1] == 0
             
@@ -192,10 +190,6 @@ class OptimalAI:
             # Apply penalty if opponent finished first
             if ai_finished and not player_finished:
                 new_player_score -= 1
-            
-            # Bonus for reaching top
-            if new_player_finished and not player_finished:
-                new_player_score += 10
         
         return (new_ai_pos, new_player_pos, new_ai_score, new_player_score, 
                 new_ai_finished, new_player_finished, new_bonuses)
@@ -280,7 +274,7 @@ class OptimalAI:
             return min_eval
     
     def get_best_move(self):
-        """Get the optimal move using adversarial minimax - FIXED"""
+        """Get the optimal move using adversarial minimax - FIXED DEPTH"""
         if self.game.ai_finished:
             return None
         
@@ -307,7 +301,7 @@ class OptimalAI:
                 self.game.logger.log(f"WINNING MOVE FOUND: {direction}!", "AI")
                 return (new_x, new_y)
         
-        # Evaluate each move with minimax
+        # Evaluate each move with minimax - FIXED: Start from depth=1
         for new_x, new_y, direction, priority in moves:
             # Simulate the move
             (sim_ai_pos, sim_player_pos, sim_ai_score, sim_player_score,
@@ -315,9 +309,9 @@ class OptimalAI:
                 ai_pos, player_pos, self.game.ai_score, self.game.player_score,
                 self.game.ai_finished, self.game.player_finished, (new_x, new_y), True, bonuses_snapshot)
             
-            # Run minimax from player's perspective
+            # FIXED: Start from depth=1 instead of 0
             score = self.minimax(sim_ai_pos, sim_player_pos, sim_ai_score, sim_player_score,
-                                sim_ai_finished, sim_player_finished, 0, False,
+                                sim_ai_finished, sim_player_finished, 1, False,  # ← FIXED: depth=1
                                 -float('inf'), float('inf'), sim_bonuses)
             
             move_evaluations.append((direction, score))
@@ -339,7 +333,7 @@ class OptimalAI:
 class WallClimbingGame:
     def __init__(self):
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
-        pygame.display.set_caption("Wall Climbing Game - Optimal AI (FIXED)")
+        pygame.display.set_caption("Wall Climbing Game - Optimal AI (Fixed Minimax)")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 36)
         self.small_font = pygame.font.Font(None, 24)
@@ -432,8 +426,9 @@ class WallClimbingGame:
             if new_pos[1] == 0:
                 if not self.ai_finished:
                     self.ai_finished = True
-                    self.ai_score += 10
-                    self.logger.log(f"AI REACHED THE TOP! +10 points! Total: {self.ai_score}", "WIN")
+                    # Give 1 point for reaching finish line (like any other move)
+                    self.ai_score += 1
+                    self.logger.log(f"AI REACHED THE TOP! +1 point! Total: {self.ai_score}", "WIN")
             else:
                 # Apply penalty if player finished and AI hasn't
                 if self.player_finished and not self.ai_finished:
@@ -455,8 +450,9 @@ class WallClimbingGame:
             if new_pos[1] == 0:
                 if not self.player_finished:
                     self.player_finished = True
-                    self.player_score += 10
-                    self.logger.log(f"PLAYER REACHED THE TOP! +10 points! Total: {self.player_score}", "WIN")
+                    # Give 1 point for reaching finish line (like any other move)
+                    self.player_score += 1
+                    self.logger.log(f"PLAYER REACHED THE TOP! +1 point! Total: {self.player_score}", "WIN")
             else:
                 # Apply penalty if AI finished and player hasn't
                 if self.ai_finished and not self.player_finished:
@@ -667,7 +663,7 @@ class WallClimbingGame:
         y_offset += 60
         
         # AI Strategy
-        text = self.small_font.render("AI: Minimax (FIXED)", True, ORANGE)
+        text = self.small_font.render("AI: Minimax (Fixed Depth)", True, ORANGE)
         self.screen.blit(text, (20, y_offset))
         y_offset += 40
         
@@ -698,7 +694,7 @@ class WallClimbingGame:
         running = True
         game_over = False
         winner = None
-        ai_move_delay = 800  # ms
+        ai_move_delay = 1000  # Increased for deeper search
         last_ai_move = 0
         
         while running:
