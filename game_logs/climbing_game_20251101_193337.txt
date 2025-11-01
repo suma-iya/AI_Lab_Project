@@ -1,0 +1,422 @@
+=== Wall Climbing Game Log - 2025-11-01 19:33:37.140514 ===
+
+[19:33:37.140] [INFO] Wall Climbing Game initialized
+[19:33:37.140] [INFO] Level generated: 33 obstacles, 2 bonuses
+[19:33:37.140] [INFO] Game reset - Mode: Human vs AI - Players start at bottom, climb to top!
+[19:33:39.398] [CLIMB] Player climbed from (5,19) to (6,18)
+[19:33:39.398] [AI] AI analyzing position (9, 19), Height: 1
+[19:33:39.398] [STRATEGY] AI Top moves: [('UP-LEFT', 44.61538461538461), ('UP', 37.61904761904762), ('UP-RIGHT', 34.0)]
+[19:33:39.398] [AI] AI chose: UP-LEFT to (8, 18) [score: 44.6]
+[19:33:39.399] [CLIMB] AI climbed from (9,19) to (8,18)
+[19:33:39.914] [CLIMB] Player climbed from (6,18) to (7,17)
+[19:33:40.373] [AI] AI analyzing position (8, 18), Height: 2
+[19:33:40.374] [STRATEGY] AI Top moves: [('UP-LEFT', -174.54545454545453), ('UP', -175.0), ('UP-RIGHT', -175.3846153846154)]
+[19:33:40.374] [AI] AI chose: UP-LEFT to (7, 17) [score: -174.5]
+[19:33:40.374] [CLIMB] AI climbed from (8,18) to (7,17)
+[19:33:40.731] [CLIMB] Player climbed from (7,17) to (7,16)
+[19:33:40.732] [BONUS] Player collected 2 point bonus! Total: 5
+[19:33:41.377] [AI] AI analyzing position (7, 17), Height: 3
+[19:33:41.378] [STRATEGY] AI Top moves: [('UP-LEFT', -173.33333333333334), ('UP', -174.0), ('UP-RIGHT', -174.54545454545453)]
+[19:33:41.378] [AI] AI chose: UP-LEFT to (6, 16) [score: -173.3]
+[19:33:41.378] [CLIMB] AI climbed from (7,17) to (6,16)
+[19:33:41.940] [CLIMB] Player climbed from (7,16) to (7,15)
+[19:33:42.379] [AI] AI analyzing position (6, 16), Height: 4
+[19:33:42.380] [STRATEGY] AI Top moves: [('UP-LEFT', -171.42857142857142), ('UP', -173.33333333333334), ('UP-RIGHT', -173.33333333333334)]
+[19:33:42.380] [AI] AI chose: UP-LEFT to (5, 15) [score: -171.4]
+[19:33:42.380] [CLIMB] AI climbed from (6,16) to (5,15)
+[19:33:42.447] [CLIMB] Player climbed from (7,15) to (7,14)
+[19:33:43.383] [AI] AI analyzing position (5, 15), Height: 5
+[19:33:43.384] [STRATEGY] AI Top moves: [('UP', -170.0), ('UP-LEFT', -170.0), ('UP-RIGHT', -172.5)]
+[19:33:43.384] [AI] AI chose: UP to (5, 14) [score: -170.0]
+[19:33:43.384] [CLIMB] AI climbed from (5,15) to (5,14)
+[19:33:43.741] [CLIMB] Player climbed from (7,14) to (7,13)
+[19:33:44.384] [AI] AI analyzing position (5, 14), Height: 6
+[19:33:44.385] [STRATEGY] AI Top moves: [('UP-LEFT', -165.0), ('UP-RIGHT', -170.0), ('LEFT', -250.0)]
+[19:33:44.385] [AI] AI chose: UP-LEFT to (4, 13) [score: -165.0]
+[19:33:44.385] [CLIMB] AI climbed from (5,14) to (4,13)
+[19:33:44.402] [CLIMB] Player climbed from (7,13) to (6,12)
+[19:33:45.387] [AI] AI analyzing position (4, 13), Height: 7
+[19:33:45.387] [STRATEGY] AI Top moves: [('UP', -160.0), ('UP-LEFT', -160.0), ('UP-RIGHT', -165.0)]
+[19:33:45.387] [AI] AI chose: UP to (4, 12) [score: -160.0]
+[19:33:45.387] [CLIMB] AI climbed from (4,13) to (4,12)
+[19:33:45.489] [CLIMB] Player climbed from (6,12) to (5,11)
+[19:33:46.392] [AI] AI analyzing position (4, 12), Height: 8
+[19:33:46.393] [STRATEGY] AI Top moves: [('UP', -150.0), ('UP-LEFT', -150.0), ('UP-RIGHT', -160.0)]
+[19:33:46.393] [AI] AI chose: UP to (4, 11) [score: -150.0]
+[19:33:46.393] [CLIMB] AI climbed from (4,12) to (4,11)
+[19:33:46.461] [CLIMB] Player climbed from (5,11) to (4,10)
+[19:33:47.396] [AI] AI analyzing position (4, 11), Height: 9
+[19:33:47.397] [STRATEGY] AI Top moves: [('UP', -480), ('UP-LEFT', -480), ('UP-RIGHT', -480)]
+[19:33:47.397] [AI] AI chose: UP to (4, 10) [score: -480.0]
+[19:33:47.397] [CLIMB] AI climbed from (4,11) to (4,10)
+[19:33:47.925] [CLIMB] Player climbed from (4,10) to (3,9)
+[19:33:47.925] [BONUS] Player collected 3 point bonus! Total: 15
+[19:33:48.401] [AI] AI analyzing position (4, 10), Height: 10
+[19:33:48.401] [STRATEGY] AI Top moves: [('UP', -480), ('UP-LEFT', -480), ('UP-RIGHT', -480)]
+[19:33:48.401] [AI] AI chose: UP to (4, 9) [score: -480.0]
+[19:33:48.401] [CLIMB] AI climbed from (4,10) to (4,9)
+[19:33:48.692] [CLIMB] Player climbed from (3,9) to (4,8)
+[19:33:49.405] [AI] AI analyzing position (4, 9), Height: 11
+[19:33:49.406] [STRATEGY] AI Top moves: [('UP', -480), ('UP-LEFT', -480), ('UP-RIGHT', -480)]
+[19:33:49.406] [AI] AI chose: UP to (4, 8) [score: -480.0]
+[19:33:49.406] [CLIMB] AI climbed from (4,9) to (4,8)
+[19:33:49.440] [CLIMB] Player climbed from (4,8) to (4,7)
+[19:33:50.408] [AI] AI analyzing position (4, 8), Height: 12
+[19:33:50.408] [STRATEGY] AI Top moves: [('UP', -480), ('UP-LEFT', -480), ('LEFT', -560)]
+[19:33:50.409] [AI] AI chose: UP to (4, 7) [score: -480.0]
+[19:33:50.409] [CLIMB] AI climbed from (4,8) to (4,7)
+[19:33:50.529] [CLIMB] Player climbed from (4,7) to (4,6)
+[19:33:51.413] [AI] AI analyzing position (4, 7), Height: 13
+[19:33:51.414] [STRATEGY] AI Top moves: [('UP', -480), ('UP-LEFT', -480), ('UP-RIGHT', -480)]
+[19:33:51.414] [AI] AI chose: UP to (4, 6) [score: -480.0]
+[19:33:51.414] [CLIMB] AI climbed from (4,7) to (4,6)
+[19:33:52.059] [CLIMB] Player climbed from (4,6) to (4,5)
+[19:33:52.416] [AI] AI analyzing position (4, 6), Height: 14
+[19:33:52.417] [STRATEGY] AI Top moves: [('UP', -480), ('UP-LEFT', -480), ('UP-RIGHT', -480)]
+[19:33:52.417] [AI] AI chose: UP to (4, 5) [score: -480.0]
+[19:33:52.417] [CLIMB] AI climbed from (4,6) to (4,5)
+[19:33:52.637] [CLIMB] Player climbed from (4,5) to (4,4)
+[19:33:53.419] [AI] AI analyzing position (4, 5), Height: 15
+[19:33:53.420] [STRATEGY] AI Top moves: [('UP', -480), ('UP-RIGHT', -480), ('LEFT', -560)]
+[19:33:53.420] [AI] AI chose: UP to (4, 4) [score: -480.0]
+[19:33:53.420] [CLIMB] AI climbed from (4,5) to (4,4)
+[19:33:53.539] [CLIMB] Player climbed from (4,4) to (4,3)
+[19:33:54.424] [AI] AI analyzing position (4, 4), Height: 16
+[19:33:54.425] [STRATEGY] AI Top moves: [('UP', -480), ('UP-RIGHT', -480), ('RIGHT', -560)]
+[19:33:54.425] [AI] AI chose: UP to (4, 3) [score: -480.0]
+[19:33:54.425] [CLIMB] AI climbed from (4,4) to (4,3)
+[19:33:54.697] [CLIMB] Player climbed from (4,3) to (4,2)
+[19:33:55.427] [AI] AI analyzing position (4, 3), Height: 17
+[19:33:55.428] [STRATEGY] AI Top moves: [('UP', -480), ('UP-LEFT', -480), ('UP-RIGHT', -480)]
+[19:33:55.428] [AI] AI chose: UP to (4, 2) [score: -480.0]
+[19:33:55.428] [CLIMB] AI climbed from (4,3) to (4,2)
+[19:33:55.632] [CLIMB] Player climbed from (4,2) to (4,1)
+[19:33:56.431] [AI] AI analyzing position (4, 2), Height: 18
+[19:33:56.431] [STRATEGY] AI Top moves: [('UP', -600), ('UP-LEFT', -600), ('UP-RIGHT', -600)]
+[19:33:56.431] [AI] AI chose: UP to (4, 1) [score: -600.0]
+[19:33:56.431] [CLIMB] AI climbed from (4,2) to (4,1)
+[19:33:56.704] [WIN] PLAYER REACHED THE TOP! +1 point! Total: 24
+[19:33:56.704] [CLIMB] Player climbed from (4,1) to (4,0)
+[19:33:57.435] [AI] AI analyzing position (4, 1), Height: 19
+[19:33:57.435] [AI] AI WINNING MOVE FOUND: UP!
+[19:33:57.435] [WIN] AI REACHED THE TOP! +1 point! Total: 19
+[19:33:57.435] [CLIMB] AI climbed from (4,1) to (4,0)
+[19:33:57.436] [WIN] PLAYER WINS! Both finished. Scores: PLAYER 24 vs AI 19
+[19:33:59.323] [INFO] Level generated: 33 obstacles, 6 bonuses
+[19:33:59.324] [INFO] Game reset - Mode: Human vs AI - Players start at bottom, climb to top!
+[19:34:00.859] [MODE] Switched to AI vs AI mode
+[19:34:00.859] [INFO] Level generated: 29 obstacles, 3 bonuses
+[19:34:00.860] [INFO] Game reset - Mode: AI vs AI - Players start at bottom, climb to top!
+[19:34:00.860] [AI] AI 1 analyzing position (5, 19), Height: 1
+[19:34:00.860] [STRATEGY] AI 1 Top moves: [('UP', 147.00226244343892), ('UP-LEFT', 147.00226244343892), ('UP-RIGHT', 147.00226244343892)]
+[19:34:00.860] [AI] AI 1 chose: UP to (5, 18) [score: 147.0]
+[19:34:00.860] [CLIMB] AI 1 climbed from (5,19) to (5,18)
+[19:34:01.862] [AI] AI 2 analyzing position (9, 19), Height: 1
+[19:34:01.863] [STRATEGY] AI 2 Top moves: [('UP-LEFT', 34.19404125286478), ('UP', 33.916666666666664), ('UP-RIGHT', 33.782051282051285)]
+[19:34:01.863] [AI] AI 2 chose: UP-LEFT to (8, 18) [score: 34.2]
+[19:34:01.863] [CLIMB] AI 2 climbed from (9,19) to (8,18)
+[19:34:02.864] [AI] AI 1 analyzing position (5, 18), Height: 2
+[19:34:02.865] [STRATEGY] AI 1 Top moves: [('UP', 145.8059587471352), ('UP-LEFT', 145.8059587471352), ('UP-RIGHT', 145.8059587471352)]
+[19:34:02.865] [AI] AI 1 chose: UP to (5, 17) [score: 145.8]
+[19:34:02.865] [CLIMB] AI 1 climbed from (5,18) to (5,17)
+[19:34:03.867] [AI] AI 2 analyzing position (8, 18), Height: 2
+[19:34:03.868] [STRATEGY] AI 2 Top moves: [('UP-LEFT', 35.88235294117647), ('UP', 35.32692307692308), ('UP-RIGHT', 34.97835497835498)]
+[19:34:03.868] [AI] AI 2 chose: UP-LEFT to (7, 17) [score: 35.9]
+[19:34:03.868] [CLIMB] AI 2 climbed from (8,18) to (7,17)
+[19:34:04.871] [AI] AI 1 analyzing position (5, 17), Height: 3
+[19:34:04.872] [STRATEGY] AI 1 Top moves: [('UP-LEFT', 144.11764705882354), ('UP-RIGHT', 144.11764705882354), ('LEFT', 64.11764705882352)]
+[19:34:04.872] [AI] AI 1 chose: UP-LEFT to (4, 16) [score: 144.1]
+[19:34:04.872] [CLIMB] AI 1 climbed from (5,17) to (4,16)
+[19:34:05.875] [AI] AI 2 analyzing position (7, 17), Height: 3
+[19:34:05.876] [STRATEGY] AI 2 Top moves: [('UP', 37.38636363636364), ('UP-LEFT', 37.38636363636364), ('UP-RIGHT', 36.66666666666667)]
+[19:34:05.876] [AI] AI 2 chose: UP to (7, 16) [score: 37.4]
+[19:34:05.876] [CLIMB] AI 2 climbed from (7,17) to (7,16)
+[19:34:06.878] [AI] AI 1 analyzing position (4, 16), Height: 4
+[19:34:06.879] [STRATEGY] AI 1 Top moves: [('UP', 142.61363636363637), ('UP-LEFT', 142.61363636363637), ('LEFT', 62.61363636363636)]
+[19:34:06.879] [AI] AI 1 chose: UP to (4, 15) [score: 142.6]
+[19:34:06.879] [CLIMB] AI 1 climbed from (4,16) to (4,15)
+[19:34:07.882] [AI] AI 2 analyzing position (7, 16), Height: 4
+[19:34:07.883] [STRATEGY] AI 2 Top moves: [('UP', 39.23809523809524), ('UP-LEFT', 39.23809523809524), ('UP-RIGHT', 38.27922077922078)]
+[19:34:07.883] [AI] AI 2 chose: UP to (7, 15) [score: 39.2]
+[19:34:07.883] [CLIMB] AI 2 climbed from (7,16) to (7,15)
+[19:34:08.887] [AI] AI 1 analyzing position (4, 15), Height: 5
+[19:34:08.887] [STRATEGY] AI 1 Top moves: [('UP', 140.76190476190476), ('UP-LEFT', 140.76190476190476), ('UP-RIGHT', 140.76190476190476)]
+[19:34:08.888] [AI] AI 1 chose: UP to (4, 14) [score: 140.8]
+[19:34:08.888] [CLIMB] AI 1 climbed from (4,15) to (4,14)
+[19:34:09.892] [AI] AI 2 analyzing position (7, 15), Height: 5
+[19:34:09.892] [STRATEGY] AI 2 Top moves: [('UP', 41.58730158730159), ('UP-LEFT', 41.58730158730159), ('UP-RIGHT', 40.26373626373626)]
+[19:34:09.892] [AI] AI 2 chose: UP to (7, 14) [score: 41.6]
+[19:34:09.892] [CLIMB] AI 2 climbed from (7,15) to (7,14)
+[19:34:10.895] [AI] AI 1 analyzing position (4, 14), Height: 6
+[19:34:10.895] [STRATEGY] AI 1 Top moves: [('UP', 138.4126984126984), ('UP-LEFT', 138.4126984126984), ('UP-RIGHT', 138.4126984126984)]
+[19:34:10.895] [AI] AI 1 chose: UP to (4, 13) [score: 138.4]
+[19:34:10.895] [CLIMB] AI 1 climbed from (4,14) to (4,13)
+[19:34:11.898] [AI] AI 2 analyzing position (7, 14), Height: 6
+[19:34:11.899] [STRATEGY] AI 2 Top moves: [('UP', 44.69230769230769), ('UP-LEFT', 44.69230769230769), ('UP-RIGHT', 42.77777777777778)]
+[19:34:11.899] [AI] AI 2 chose: UP to (7, 13) [score: 44.7]
+[19:34:11.899] [CLIMB] AI 2 climbed from (7,14) to (7,13)
+[19:34:12.902] [AI] AI 1 analyzing position (4, 13), Height: 7
+[19:34:12.903] [STRATEGY] AI 1 Top moves: [('UP', 135.30769230769232), ('UP-LEFT', 135.30769230769232), ('UP-RIGHT', 135.30769230769232)]
+[19:34:12.903] [AI] AI 1 chose: UP to (4, 12) [score: 135.3]
+[19:34:12.903] [CLIMB] AI 1 climbed from (4,13) to (4,12)
+[19:34:13.905] [AI] AI 2 analyzing position (7, 13), Height: 7
+[19:34:13.906] [STRATEGY] AI 2 Top moves: [('UP', 49.04761904761905), ('UP-LEFT', 49.04761904761905), ('UP-RIGHT', 46.09090909090909)]
+[19:34:13.906] [AI] AI 2 chose: UP to (7, 12) [score: 49.0]
+[19:34:13.906] [CLIMB] AI 2 climbed from (7,13) to (7,12)
+[19:34:14.908] [AI] AI 1 analyzing position (4, 12), Height: 8
+[19:34:14.909] [STRATEGY] AI 1 Top moves: [('UP', 130.95238095238096), ('UP-LEFT', 130.95238095238096), ('UP-RIGHT', 130.95238095238096)]
+[19:34:14.909] [AI] AI 1 chose: UP to (4, 11) [score: 131.0]
+[19:34:14.909] [CLIMB] AI 1 climbed from (4,12) to (4,11)
+[19:34:15.912] [AI] AI 2 analyzing position (7, 12), Height: 8
+[19:34:15.912] [STRATEGY] AI 2 Top moves: [('UP', 49.09090909090909), ('UP-LEFT', 49.09090909090909), ('UP-RIGHT', 45.0)]
+[19:34:15.912] [AI] AI 2 chose: UP to (7, 11) [score: 49.1]
+[19:34:15.912] [CLIMB] AI 2 climbed from (7,12) to (7,11)
+[19:34:16.918] [AI] AI 1 analyzing position (4, 11), Height: 9
+[19:34:16.919] [STRATEGY] AI 1 Top moves: [('UP', 130.9090909090909), ('LEFT', 50.90909090909091), ('RIGHT', 50.90909090909091)]
+[19:34:16.919] [AI] AI 1 chose: UP to (4, 10) [score: 130.9]
+[19:34:16.919] [CLIMB] AI 1 climbed from (4,11) to (4,10)
+[19:34:17.923] [AI] AI 2 analyzing position (7, 11), Height: 9
+[19:34:17.923] [STRATEGY] AI 2 Top moves: [('UP', 60.0), ('UP-LEFT', 60.0), ('UP-RIGHT', 51.111111111111114)]
+[19:34:17.924] [AI] AI 2 chose: UP to (7, 10) [score: 60.0]
+[19:34:17.924] [CLIMB] AI 2 climbed from (7,11) to (7,10)
+[19:34:18.927] [AI] AI 1 analyzing position (4, 10), Height: 10
+[19:34:18.927] [STRATEGY] AI 1 Top moves: [('UP-RIGHT', 447.5), ('UP', 120.0), ('UP-LEFT', 120.0)]
+[19:34:18.927] [AI] AI 1 chose: UP-RIGHT to (5, 9) [score: 447.5]
+[19:34:18.928] [CLIMB] AI 1 climbed from (4,10) to (5,9)
+[19:34:19.931] [AI] AI 2 analyzing position (7, 10), Height: 10
+[19:34:19.932] [STRATEGY] AI 2 Top moves: [('UP-RIGHT', -263.3333333333333), ('UP', -265.7142857142857), ('UP-LEFT', -267.5)]
+[19:34:19.932] [AI] AI 2 chose: UP-RIGHT to (8, 9) [score: -263.3]
+[19:34:19.932] [CLIMB] AI 2 climbed from (7,10) to (8,9)
+[19:34:20.935] [AI] AI 1 analyzing position (5, 9), Height: 11
+[19:34:20.935] [STRATEGY] AI 1 Top moves: [('UP-RIGHT', 443.3333333333333), ('UP', 363.3333333333333), ('RIGHT', 363.3333333333333)]
+[19:34:20.935] [AI] AI 1 chose: UP-RIGHT to (6, 8) [score: 443.3]
+[19:34:20.935] [CLIMB] AI 1 climbed from (5,9) to (6,8)
+[19:34:20.936] [BONUS] AI 1 collected 3 point bonus! Total: 14
+[19:34:21.938] [AI] AI 2 analyzing position (8, 9), Height: 11
+[19:34:21.938] [STRATEGY] AI 2 Top moves: [('UP', -260.0), ('UP-RIGHT', -260.0), ('UP-LEFT', -263.3333333333333)]
+[19:34:21.938] [AI] AI 2 chose: UP to (8, 8) [score: -260.0]
+[19:34:21.939] [CLIMB] AI 2 climbed from (8,9) to (8,8)
+[19:34:22.942] [AI] AI 1 analyzing position (6, 8), Height: 12
+[19:34:22.943] [STRATEGY] AI 1 Top moves: [('UP', 440.0), ('UP-LEFT', 440.0), ('UP-RIGHT', 440.0)]
+[19:34:22.943] [AI] AI 1 chose: UP to (6, 7) [score: 440.0]
+[19:34:22.943] [CLIMB] AI 1 climbed from (6,8) to (6,7)
+[19:34:23.946] [AI] AI 2 analyzing position (8, 8), Height: 12
+[19:34:23.946] [STRATEGY] AI 2 Top moves: [('UP', -255.0), ('UP-RIGHT', -255.0), ('UP-LEFT', -260.0)]
+[19:34:23.946] [AI] AI 2 chose: UP to (8, 7) [score: -255.0]
+[19:34:23.946] [CLIMB] AI 2 climbed from (8,8) to (8,7)
+[19:34:24.950] [AI] AI 1 analyzing position (6, 7), Height: 13
+[19:34:24.951] [STRATEGY] AI 1 Top moves: [('UP', 435.0), ('UP-LEFT', 435.0), ('UP-RIGHT', 435.0)]
+[19:34:24.951] [AI] AI 1 chose: UP to (6, 6) [score: 435.0]
+[19:34:24.951] [CLIMB] AI 1 climbed from (6,7) to (6,6)
+[19:34:25.955] [AI] AI 2 analyzing position (8, 7), Height: 13
+[19:34:25.956] [STRATEGY] AI 2 Top moves: [('UP', -246.66666666666669), ('UP-RIGHT', -246.66666666666669), ('UP-LEFT', -255.0)]
+[19:34:25.956] [AI] AI 2 chose: UP to (8, 6) [score: -246.7]
+[19:34:25.956] [CLIMB] AI 2 climbed from (8,7) to (8,6)
+[19:34:26.957] [AI] AI 1 analyzing position (6, 6), Height: 14
+[19:34:26.958] [STRATEGY] AI 1 Top moves: [('UP', 426.6666666666667), ('UP-LEFT', 426.6666666666667), ('UP-RIGHT', 426.6666666666667)]
+[19:34:26.958] [AI] AI 1 chose: UP to (6, 5) [score: 426.7]
+[19:34:26.958] [CLIMB] AI 1 climbed from (6,6) to (6,5)
+[19:34:27.960] [AI] AI 2 analyzing position (8, 6), Height: 14
+[19:34:27.961] [STRATEGY] AI 2 Top moves: [('UP-RIGHT', 220), ('UP', -280), ('UP-LEFT', -280)]
+[19:34:27.961] [AI] AI 2 chose: UP-RIGHT to (9, 5) [score: 220.0]
+[19:34:27.961] [CLIMB] AI 2 climbed from (8,6) to (9,5)
+[19:34:28.965] [AI] AI 1 analyzing position (6, 5), Height: 15
+[19:34:28.966] [STRATEGY] AI 1 Top moves: [('UP', -40), ('UP-LEFT', -40), ('UP-RIGHT', -40)]
+[19:34:28.966] [AI] AI 1 chose: UP to (6, 4) [score: -40.0]
+[19:34:28.966] [CLIMB] AI 1 climbed from (6,5) to (6,4)
+[19:34:29.968] [AI] AI 2 analyzing position (9, 5), Height: 15
+[19:34:29.969] [STRATEGY] AI 2 Top moves: [('UP-RIGHT', 220), ('UP', 140), ('UP-LEFT', -280)]
+[19:34:29.969] [AI] AI 2 chose: UP-RIGHT to (10, 4) [score: 220.0]
+[19:34:29.969] [CLIMB] AI 2 climbed from (9,5) to (10,4)
+[19:34:29.970] [BONUS] AI 2 collected 5 point bonus! Total: 20
+[19:34:30.972] [AI] AI 1 analyzing position (6, 4), Height: 16
+[19:34:30.972] [STRATEGY] AI 1 Top moves: [('UP', -40), ('UP-LEFT', -40), ('UP-RIGHT', -40)]
+[19:34:30.973] [AI] AI 1 chose: UP to (6, 3) [score: -40.0]
+[19:34:30.973] [CLIMB] AI 1 climbed from (6,4) to (6,3)
+[19:34:31.976] [AI] AI 2 analyzing position (10, 4), Height: 16
+[19:34:31.976] [STRATEGY] AI 2 Top moves: [('UP', 220), ('UP-LEFT', 220), ('UP-RIGHT', 220)]
+[19:34:31.976] [AI] AI 2 chose: UP to (10, 3) [score: 220.0]
+[19:34:31.977] [CLIMB] AI 2 climbed from (10,4) to (10,3)
+[19:34:32.979] [AI] AI 1 analyzing position (6, 3), Height: 17
+[19:34:32.979] [STRATEGY] AI 1 Top moves: [('UP', -40), ('UP-LEFT', -40), ('UP-RIGHT', -40)]
+[19:34:32.979] [AI] AI 1 chose: UP to (6, 2) [score: -40.0]
+[19:34:32.980] [CLIMB] AI 1 climbed from (6,3) to (6,2)
+[19:34:33.983] [AI] AI 2 analyzing position (10, 3), Height: 17
+[19:34:33.983] [STRATEGY] AI 2 Top moves: [('UP', 220), ('UP-LEFT', 220), ('UP-RIGHT', 220)]
+[19:34:33.983] [AI] AI 2 chose: UP to (10, 2) [score: 220.0]
+[19:34:33.984] [CLIMB] AI 2 climbed from (10,3) to (10,2)
+[19:34:34.986] [AI] AI 1 analyzing position (6, 2), Height: 18
+[19:34:34.987] [STRATEGY] AI 1 Top moves: [('UP', -90), ('UP-LEFT', -90), ('UP-RIGHT', -90)]
+[19:34:34.987] [AI] AI 1 chose: UP to (6, 1) [score: -90.0]
+[19:34:34.987] [CLIMB] AI 1 climbed from (6,2) to (6,1)
+[19:34:35.939] [AI] AI 2 analyzing position (10, 2), Height: 18
+[19:34:35.939] [STRATEGY] AI 2 Top moves: [('UP', 100), ('UP-LEFT', 100), ('UP-RIGHT', 100)]
+[19:34:35.939] [AI] AI 2 chose: UP to (10, 1) [score: 100.0]
+[19:34:35.939] [CLIMB] AI 2 climbed from (10,2) to (10,1)
+[19:34:36.942] [AI] AI 1 analyzing position (6, 1), Height: 19
+[19:34:36.942] [AI] AI 1 WINNING MOVE FOUND: UP!
+[19:34:36.942] [WIN] AI 1 REACHED THE TOP! +1 point! Total: 22
+[19:34:36.942] [CLIMB] AI 1 climbed from (6,1) to (6,0)
+[19:34:37.946] [AI] AI 2 analyzing position (10, 1), Height: 19
+[19:34:37.946] [AI] AI 2 WINNING MOVE FOUND: UP!
+[19:34:37.946] [WIN] AI 2 REACHED THE TOP! +1 point! Total: 24
+[19:34:37.946] [CLIMB] AI 2 climbed from (10,1) to (10,0)
+[19:34:37.947] [WIN] AI 2 WINS! Both finished. Scores: AI 2 24 vs AI 1 22
+[19:34:43.388] [INFO] Level generated: 31 obstacles, 5 bonuses
+[19:34:43.388] [INFO] Game reset - Mode: AI vs AI - Players start at bottom, climb to top!
+[19:34:43.388] [AI] AI 1 analyzing position (5, 19), Height: 1
+[19:34:43.389] [STRATEGY] AI 1 Top moves: [('UP', -65.41025641025641), ('UP-LEFT', -65.41025641025641), ('UP-RIGHT', -65.41025641025641)]
+[19:34:43.389] [AI] AI 1 chose: UP to (5, 18) [score: -65.4]
+[19:34:43.389] [CLIMB] AI 1 climbed from (5,19) to (5,18)
+[19:34:44.392] [AI] AI 2 analyzing position (9, 19), Height: 1
+[19:34:44.393] [STRATEGY] AI 2 Top moves: [('UP-LEFT', 433.0769230769231), ('UP', 233.07692307692307), ('UP-RIGHT', 233.07692307692307)]
+[19:34:44.393] [AI] AI 2 chose: UP-LEFT to (8, 18) [score: 433.1]
+[19:34:44.393] [CLIMB] AI 2 climbed from (9,19) to (8,18)
+[19:34:44.393] [BONUS] AI 2 collected 2 point bonus! Total: 3
+[19:34:45.396] [AI] AI 1 analyzing position (5, 18), Height: 2
+[19:34:45.396] [STRATEGY] AI 1 Top moves: [('UP-LEFT', -253.07692307692307), ('UP-RIGHT', -253.07692307692307), ('LEFT', -333.0769230769231)]
+[19:34:45.396] [AI] AI 1 chose: UP-LEFT to (4, 17) [score: -253.1]
+[19:34:45.396] [CLIMB] AI 1 climbed from (5,18) to (4,17)
+[19:34:46.398] [AI] AI 2 analyzing position (8, 18), Height: 2
+[19:34:46.399] [STRATEGY] AI 2 Top moves: [('UP-RIGHT', 434.6363636363636), ('UP', 353.0769230769231), ('RIGHT', 353.0769230769231)]
+[19:34:46.399] [AI] AI 2 chose: UP-RIGHT to (9, 17) [score: 434.6]
+[19:34:46.399] [CLIMB] AI 2 climbed from (8,18) to (9,17)
+[19:34:46.399] [BONUS] AI 2 collected 2 point bonus! Total: 6
+[19:34:47.403] [AI] AI 1 analyzing position (4, 17), Height: 3
+[19:34:47.404] [STRATEGY] AI 1 Top moves: [('UP', -254.63636363636363), ('UP-RIGHT', -254.63636363636363), ('LEFT', -334.6363636363636)]
+[19:34:47.404] [AI] AI 1 chose: UP to (4, 16) [score: -254.6]
+[19:34:47.404] [CLIMB] AI 1 climbed from (4,17) to (4,16)
+[19:34:48.409] [AI] AI 2 analyzing position (9, 17), Height: 3
+[19:34:48.409] [STRATEGY] AI 2 Top moves: [('UP-RIGHT', 438.0769230769231), ('UP-LEFT', 436.94444444444446), ('UP', 436.3809523809524)]
+[19:34:48.410] [AI] AI 2 chose: UP-RIGHT to (10, 16) [score: 438.1]
+[19:34:48.410] [CLIMB] AI 2 climbed from (9,17) to (10,16)
+[19:34:49.414] [AI] AI 1 analyzing position (4, 16), Height: 4
+[19:34:49.415] [STRATEGY] AI 1 Top moves: [('UP', -258.0769230769231), ('UP-LEFT', -258.0769230769231), ('UP-RIGHT', -258.0769230769231)]
+[19:34:49.415] [AI] AI 1 chose: UP to (4, 15) [score: -258.1]
+[19:34:49.415] [CLIMB] AI 1 climbed from (4,16) to (4,15)
+[19:34:50.416] [AI] AI 2 analyzing position (10, 16), Height: 4
+[19:34:50.417] [STRATEGY] AI 2 Top moves: [('UP-LEFT', 431.94444444444446), ('UP-RIGHT', 429.6363636363636), ('RIGHT', 360.8058608058608)]
+[19:34:50.417] [AI] AI 2 chose: UP-LEFT to (9, 15) [score: 431.9]
+[19:34:50.417] [CLIMB] AI 2 climbed from (10,16) to (9,15)
+[19:34:51.419] [AI] AI 1 analyzing position (4, 15), Height: 5
+[19:34:51.420] [STRATEGY] AI 1 Top moves: [('UP', -251.94444444444446), ('LEFT', -331.94444444444446), ('RIGHT', -331.94444444444446)]
+[19:34:51.420] [AI] AI 1 chose: UP to (4, 14) [score: -251.9]
+[19:34:51.420] [CLIMB] AI 1 climbed from (4,15) to (4,14)
+[19:34:52.423] [AI] AI 2 analyzing position (9, 15), Height: 5
+[19:34:52.423] [STRATEGY] AI 2 Top moves: [('UP-LEFT', 430.0), ('UP', 428.57142857142856), ('UP-RIGHT', 427.5)]
+[19:34:52.424] [AI] AI 2 chose: UP-LEFT to (8, 14) [score: 430.0]
+[19:34:52.424] [CLIMB] AI 2 climbed from (9,15) to (8,14)
+[19:34:53.426] [AI] AI 1 analyzing position (4, 14), Height: 6
+[19:34:53.427] [STRATEGY] AI 1 Top moves: [('UP', -250.0)]
+[19:34:53.427] [AI] AI 1 chose: UP to (4, 13) [score: -250.0]
+[19:34:53.427] [CLIMB] AI 1 climbed from (4,14) to (4,13)
+[19:34:54.431] [AI] AI 2 analyzing position (8, 14), Height: 6
+[19:34:54.431] [STRATEGY] AI 2 Top moves: [('UP-LEFT', 435.0), ('UP', 432.0), ('UP-RIGHT', 430.0)]
+[19:34:54.432] [AI] AI 2 chose: UP-LEFT to (7, 13) [score: 435.0]
+[19:34:54.432] [CLIMB] AI 2 climbed from (8,14) to (7,13)
+[19:34:55.433] [AI] AI 1 analyzing position (4, 13), Height: 7
+[19:34:55.434] [STRATEGY] AI 1 Top moves: [('UP', -255.0), ('UP-LEFT', -255.0), ('UP-RIGHT', -255.0)]
+[19:34:55.434] [AI] AI 1 chose: UP to (4, 12) [score: -255.0]
+[19:34:55.434] [CLIMB] AI 1 climbed from (4,13) to (4,12)
+[19:34:56.435] [AI] AI 2 analyzing position (7, 13), Height: 7
+[19:34:56.435] [STRATEGY] AI 2 Top moves: [('UP', 440.0), ('UP-LEFT', 440.0), ('UP-RIGHT', 435.0)]
+[19:34:56.436] [AI] AI 2 chose: UP to (7, 12) [score: 440.0]
+[19:34:56.436] [CLIMB] AI 2 climbed from (7,13) to (7,12)
+[19:34:57.439] [AI] AI 1 analyzing position (4, 12), Height: 8
+[19:34:57.439] [STRATEGY] AI 1 Top moves: [('UP', -260.0), ('UP-RIGHT', -260.0), ('LEFT', -340.0)]
+[19:34:57.440] [AI] AI 1 chose: UP to (4, 11) [score: -260.0]
+[19:34:57.440] [CLIMB] AI 1 climbed from (4,12) to (4,11)
+[19:34:58.444] [AI] AI 2 analyzing position (7, 12), Height: 8
+[19:34:58.444] [STRATEGY] AI 2 Top moves: [('UP', 450.0), ('UP-LEFT', 450.0), ('UP-RIGHT', 440.0)]
+[19:34:58.445] [AI] AI 2 chose: UP to (7, 11) [score: 450.0]
+[19:34:58.445] [CLIMB] AI 2 climbed from (7,12) to (7,11)
+[19:35:00.193] [AI] AI 1 analyzing position (4, 11), Height: 9
+[19:35:00.194] [STRATEGY] AI 1 Top moves: [('UP-RIGHT', 60), ('UP-LEFT', -270.0), ('RIGHT', -350.0)]
+[19:35:00.194] [AI] AI 1 chose: UP-RIGHT to (5, 10) [score: 60.0]
+[19:35:00.194] [CLIMB] AI 1 climbed from (4,11) to (5,10)
+[19:35:01.193] [AI] AI 2 analyzing position (7, 11), Height: 9
+[19:35:01.194] [STRATEGY] AI 2 Top moves: [('UP', 120), ('UP-LEFT', 120), ('UP-RIGHT', 120)]
+[19:35:01.194] [AI] AI 2 chose: UP to (7, 10) [score: 120.0]
+[19:35:01.194] [CLIMB] AI 2 climbed from (7,11) to (7,10)
+[19:35:02.197] [AI] AI 1 analyzing position (5, 10), Height: 10
+[19:35:02.197] [STRATEGY] AI 1 Top moves: [('UP-RIGHT', 60), ('UP', -540), ('UP-LEFT', -540)]
+[19:35:02.198] [AI] AI 1 chose: UP-RIGHT to (6, 9) [score: 60.0]
+[19:35:02.198] [CLIMB] AI 1 climbed from (5,10) to (6,9)
+[19:35:02.198] [BONUS] AI 1 collected 3 point bonus! Total: 13
+[19:35:03.201] [AI] AI 2 analyzing position (7, 10), Height: 10
+[19:35:03.201] [STRATEGY] AI 2 Top moves: [('UP', 120), ('UP-LEFT', 120), ('UP-RIGHT', 120)]
+[19:35:03.202] [AI] AI 2 chose: UP to (7, 9) [score: 120.0]
+[19:35:03.202] [CLIMB] AI 2 climbed from (7,10) to (7,9)
+[19:35:04.216] [AI] AI 1 analyzing position (6, 9), Height: 11
+[19:35:04.217] [STRATEGY] AI 1 Top moves: [('UP', 60), ('UP-LEFT', 60), ('UP-RIGHT', 60)]
+[19:35:04.217] [AI] AI 1 chose: UP to (6, 8) [score: 60.0]
+[19:35:04.217] [CLIMB] AI 1 climbed from (6,9) to (6,8)
+[19:35:05.218] [AI] AI 2 analyzing position (7, 9), Height: 11
+[19:35:05.218] [STRATEGY] AI 2 Top moves: [('UP', 120), ('UP-LEFT', 120), ('UP-RIGHT', 120)]
+[19:35:05.218] [AI] AI 2 chose: UP to (7, 8) [score: 120.0]
+[19:35:05.218] [CLIMB] AI 2 climbed from (7,9) to (7,8)
+[19:35:06.223] [AI] AI 1 analyzing position (6, 8), Height: 12
+[19:35:06.223] [STRATEGY] AI 1 Top moves: [('UP', 60), ('UP-LEFT', 60), ('UP-RIGHT', 60)]
+[19:35:06.223] [AI] AI 1 chose: UP to (6, 7) [score: 60.0]
+[19:35:06.223] [CLIMB] AI 1 climbed from (6,8) to (6,7)
+[19:35:07.240] [AI] AI 2 analyzing position (7, 8), Height: 12
+[19:35:07.240] [STRATEGY] AI 2 Top moves: [('UP', 120), ('UP-LEFT', 120), ('UP-RIGHT', 120)]
+[19:35:07.241] [AI] AI 2 chose: UP to (7, 7) [score: 120.0]
+[19:35:07.241] [CLIMB] AI 2 climbed from (7,8) to (7,7)
+[19:35:08.242] [AI] AI 1 analyzing position (6, 7), Height: 13
+[19:35:08.243] [STRATEGY] AI 1 Top moves: [('UP', 60), ('UP-LEFT', 60), ('UP-RIGHT', 60)]
+[19:35:08.243] [AI] AI 1 chose: UP to (6, 6) [score: 60.0]
+[19:35:08.243] [CLIMB] AI 1 climbed from (6,7) to (6,6)
+[19:35:09.246] [AI] AI 2 analyzing position (7, 7), Height: 13
+[19:35:09.246] [STRATEGY] AI 2 Top moves: [('UP', 120), ('UP-LEFT', 120), ('UP-RIGHT', 120)]
+[19:35:09.246] [AI] AI 2 chose: UP to (7, 6) [score: 120.0]
+[19:35:09.246] [CLIMB] AI 2 climbed from (7,7) to (7,6)
+[19:35:10.248] [AI] AI 1 analyzing position (6, 6), Height: 14
+[19:35:10.249] [STRATEGY] AI 1 Top moves: [('UP', 60), ('UP-LEFT', 60), ('UP-RIGHT', 60)]
+[19:35:10.249] [AI] AI 1 chose: UP to (6, 5) [score: 60.0]
+[19:35:10.249] [CLIMB] AI 1 climbed from (6,6) to (6,5)
+[19:35:11.251] [AI] AI 2 analyzing position (7, 6), Height: 14
+[19:35:11.252] [STRATEGY] AI 2 Top moves: [('UP', 120), ('UP-LEFT', 120), ('UP-RIGHT', 120)]
+[19:35:11.252] [AI] AI 2 chose: UP to (7, 5) [score: 120.0]
+[19:35:11.252] [CLIMB] AI 2 climbed from (7,6) to (7,5)
+[19:35:12.252] [AI] AI 1 analyzing position (6, 5), Height: 15
+[19:35:12.253] [STRATEGY] AI 1 Top moves: [('UP', 60), ('UP-LEFT', 60), ('UP-RIGHT', 60)]
+[19:35:12.253] [AI] AI 1 chose: UP to (6, 4) [score: 60.0]
+[19:35:12.253] [CLIMB] AI 1 climbed from (6,5) to (6,4)
+[19:35:13.256] [AI] AI 2 analyzing position (7, 5), Height: 15
+[19:35:13.256] [STRATEGY] AI 2 Top moves: [('UP', 120), ('UP-LEFT', 120), ('UP-RIGHT', 120)]
+[19:35:13.256] [AI] AI 2 chose: UP to (7, 4) [score: 120.0]
+[19:35:13.256] [CLIMB] AI 2 climbed from (7,5) to (7,4)
+[19:35:14.257] [AI] AI 1 analyzing position (6, 4), Height: 16
+[19:35:14.257] [STRATEGY] AI 1 Top moves: [('UP', 60), ('UP-LEFT', 60), ('UP-RIGHT', 60)]
+[19:35:14.257] [AI] AI 1 chose: UP to (6, 3) [score: 60.0]
+[19:35:14.257] [CLIMB] AI 1 climbed from (6,4) to (6,3)
+[19:35:15.792] [AI] AI 2 analyzing position (7, 4), Height: 16
+[19:35:15.793] [STRATEGY] AI 2 Top moves: [('UP', 120), ('UP-LEFT', 120), ('UP-RIGHT', 120)]
+[19:35:15.793] [AI] AI 2 chose: UP to (7, 3) [score: 120.0]
+[19:35:15.793] [CLIMB] AI 2 climbed from (7,4) to (7,3)
+[19:35:16.795] [AI] AI 1 analyzing position (6, 3), Height: 17
+[19:35:16.795] [STRATEGY] AI 1 Top moves: [('UP', 60), ('UP-LEFT', 60), ('UP-RIGHT', 60)]
+[19:35:16.795] [AI] AI 1 chose: UP to (6, 2) [score: 60.0]
+[19:35:16.795] [CLIMB] AI 1 climbed from (6,3) to (6,2)
+[19:35:17.799] [AI] AI 2 analyzing position (7, 3), Height: 17
+[19:35:17.799] [STRATEGY] AI 2 Top moves: [('UP', 120), ('UP-LEFT', 120), ('UP-RIGHT', 120)]
+[19:35:17.799] [AI] AI 2 chose: UP to (7, 2) [score: 120.0]
+[19:35:17.799] [CLIMB] AI 2 climbed from (7,3) to (7,2)
+[19:35:18.801] [AI] AI 1 analyzing position (6, 2), Height: 18
+[19:35:18.802] [STRATEGY] AI 1 Top moves: [('UP', 10), ('UP-LEFT', 10), ('UP-RIGHT', 10)]
+[19:35:18.802] [AI] AI 1 chose: UP to (6, 1) [score: 10.0]
+[19:35:18.802] [CLIMB] AI 1 climbed from (6,2) to (6,1)
+[19:35:19.802] [AI] AI 2 analyzing position (7, 2), Height: 18
+[19:35:19.803] [STRATEGY] AI 2 Top moves: [('UP', 0), ('UP-LEFT', 0), ('UP-RIGHT', 0)]
+[19:35:19.803] [AI] AI 2 chose: UP to (7, 1) [score: 0.0]
+[19:35:19.803] [CLIMB] AI 2 climbed from (7,2) to (7,1)
+[19:35:20.805] [AI] AI 1 analyzing position (6, 1), Height: 19
+[19:35:20.805] [AI] AI 1 WINNING MOVE FOUND: UP!
+[19:35:20.806] [WIN] AI 1 REACHED THE TOP! +1 point! Total: 22
+[19:35:20.806] [CLIMB] AI 1 climbed from (6,1) to (6,0)
+[19:35:21.810] [AI] AI 2 analyzing position (7, 1), Height: 19
+[19:35:21.810] [AI] AI 2 WINNING MOVE FOUND: UP!
+[19:35:21.810] [WIN] AI 2 REACHED THE TOP! +1 point! Total: 23
+[19:35:21.811] [CLIMB] AI 2 climbed from (7,1) to (7,0)
+[19:35:21.811] [WIN] AI 2 WINS! Both finished. Scores: AI 2 23 vs AI 1 22
