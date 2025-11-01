@@ -1,0 +1,48 @@
+=== Wall Climbing Game Log - 2025-10-31 23:10:34.985038 ===
+
+[23:10:34.985] [INFO] Wall Climbing Game initialized
+[23:10:34.996] [INFO] Loaded 'Segoe UI Emoji' font for emojis.
+[23:10:34.996] [INFO] Loading assets...
+[23:10:34.998] [INFO] Attempting to load .mp3 files (move.mp3, cheer.mp3, cry.mp3)...
+[23:10:34.999] [ERROR] --- ERROR LOADING SOUNDS ---
+[23:10:35.000] [ERROR] Error: No file 'music\move.mp3' found in working directory 'E:\AI_Lab_Project-newfix'.
+[23:10:35.001] [ERROR] Failed to load .mp3 files. This is common in Pygame.
+[23:10:35.001] [ERROR] SOLUTION: Please convert your files to .wav or .ogg format for reliability.
+[23:10:35.003] [INFO] Level generated: 32 obstacles, 5 bonuses
+[23:10:35.004] [INFO] Game reset - Players start at bottom, climb to top!
+[23:10:50.082] [CLIMB] Player climbed from (5,19) to (4,19)
+[23:10:50.083] [AI] AI analyzing position (9, 19), Height: 1
+[23:10:50.087] [STRATEGY] Top moves: [('UP', 126.07282913165267), ('UP-LEFT', 126.07282913165267), ('UP-RIGHT', 126.07282913165267)]
+[23:10:50.088] [AI] AI chose: UP to (9, 18) [score: 126.1]
+[23:10:50.088] [CLIMB] AI climbed from (9,19) to (9,18)
+[23:10:53.124] [CLIMB] Player climbed from (4,19) to (4,18)
+[23:10:53.124] [AI] AI analyzing position (9, 18), Height: 2
+[23:10:53.128] [STRATEGY] Top moves: [('UP', 125.99358974358975), ('UP-LEFT', 125.99358974358975), ('UP-RIGHT', 125.99358974358975)]
+[23:10:53.129] [AI] AI chose: UP to (9, 17) [score: 126.0]
+[23:10:53.129] [CLIMB] AI climbed from (9,18) to (9,17)
+[23:10:53.636] [CLIMB] Player climbed from (4,18) to (4,17)
+[23:10:53.936] [AI] AI analyzing position (9, 17), Height: 3
+[23:10:53.939] [STRATEGY] Top moves: [('UP', 130.83333333333334), ('UP-LEFT', 130.83333333333334), ('UP-RIGHT', 130.83333333333334)]
+[23:10:53.940] [AI] AI chose: UP to (9, 16) [score: 130.8]
+[23:10:53.941] [CLIMB] AI climbed from (9,17) to (9,16)
+[23:10:54.168] [CLIMB] Player climbed from (4,17) to (5,17)
+[23:10:54.748] [AI] AI analyzing position (9, 16), Height: 4
+[23:10:54.752] [STRATEGY] Top moves: [('UP', 219.35064935064935), ('UP-LEFT', 219.35064935064935), ('UP-RIGHT', 219.35064935064935)]
+[23:10:54.753] [AI] AI chose: UP to (9, 15) [score: 219.4]
+[23:10:54.754] [CLIMB] AI climbed from (9,16) to (9,15)
+[23:10:54.765] [CLIMB] Player climbed from (5,17) to (6,17)
+[23:10:55.565] [AI] AI analyzing position (9, 15), Height: 5
+[23:10:55.571] [STRATEGY] Top moves: [('UP', 481.6923076923077), ('UP-LEFT', 481.6923076923077), ('UP-RIGHT', 481.6923076923077)]
+[23:10:55.572] [AI] AI chose: UP to (9, 14) [score: 481.7]
+[23:10:55.573] [CLIMB] AI climbed from (9,15) to (9,14)
+[23:10:55.583] [CLIMB] Player climbed from (6,17) to (6,16)
+[23:10:56.374] [AI] AI analyzing position (9, 14), Height: 6
+[23:10:56.377] [STRATEGY] Top moves: [('UP', 484.77777777777777), ('UP-RIGHT', 484.77777777777777), ('UP-LEFT', 401.6923076923077)]
+[23:10:56.378] [AI] AI chose: UP to (9, 13) [score: 484.8]
+[23:10:56.379] [CLIMB] AI climbed from (9,14) to (9,13)
+[23:10:56.472] [CLIMB] Player climbed from (6,16) to (6,15)
+[23:10:57.188] [AI] AI analyzing position (9, 13), Height: 7
+[23:10:57.195] [STRATEGY] Top moves: [('UP-RIGHT', 486.1111111111111), ('UP', 404.77777777777777), ('RIGHT', 404.77777777777777)]
+[23:10:57.195] [AI] AI chose: UP-RIGHT to (10, 12) [score: 486.1]
+[23:10:57.196] [CLIMB] AI climbed from (9,13) to (10,12)
+[23:10:57.197] [BONUS] AI collected 2 point bonus! Total: 9

@@ -1,0 +1,12 @@
+=== Wall Climbing Game Log - 2025-10-31 23:09:08.983073 ===
+
+[23:09:08.983] [INFO] Wall Climbing Game initialized
+[23:09:08.994] [INFO] Loaded 'Segoe UI Emoji' font for emojis.
+[23:09:08.994] [INFO] Loading assets...
+[23:09:08.995] [INFO] Attempting to load .mp3 files (move.mp3, cheer.mp3, cry.mp3)...
+[23:09:08.996] [ERROR] --- ERROR LOADING SOUNDS ---
+[23:09:08.997] [ERROR] Error: No file 'music\move.mp3' found in working directory 'E:\AI_Lab_Project-newfix'.
+[23:09:08.997] [ERROR] Failed to load .mp3 files. This is common in Pygame.
+[23:09:08.998] [ERROR] SOLUTION: Please convert your files to .wav or .ogg format for reliability.
+[23:09:09.000] [INFO] Level generated: 36 obstacles, 4 bonuses
+[23:09:09.001] [INFO] Game reset - Players start at bottom, climb to top!

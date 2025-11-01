@@ -1,0 +1,73 @@
+=== Wall Climbing Game Log - 2025-10-31 23:33:58.373987 ===
+
+[23:33:58.374] [INFO] Wall Climbing Game initialized
+[23:33:58.389] [INFO] Loaded 'Segoe UI Emoji' font for emojis.
+[23:33:58.389] [INFO] --- Starting Asset Load ---
+[23:33:58.392] [INFO] ✅ SUCCESS: Loaded 'move.wav'
+[23:33:58.395] [INFO] ✅ SUCCESS: Loaded 'cheer.wav'
+[23:33:58.400] [INFO] ✅ SUCCESS: Loaded 'cry.wav'
+[23:33:58.402] [INFO] ✅ SUCCESS: Loaded 'bonus.wav'
+[23:33:58.402] [INFO] --- Finished Asset Load ---
+[23:33:58.403] [INFO] Level generated: 36 obstacles, 4 bonuses
+[23:33:58.403] [INFO] Game reset
+[23:34:03.579] [AI] AI analyzing position (9, 19), Height: 1
+[23:34:03.583] [STRATEGY] Top moves: [('UP', 227.87878787878788), ('UP-LEFT', 227.87878787878788), ('UP-RIGHT', 227.87878787878788)]
+[23:34:03.585] [AI] AI chose: UP to (9, 18) [score: 227.9]
+[23:34:09.540] [AI] AI analyzing position (9, 18), Height: 2
+[23:34:09.544] [STRATEGY] Top moves: [('UP', 229.0), ('UP-LEFT', 229.0), ('UP-RIGHT', 147.87878787878788)]
+[23:34:09.546] [AI] AI chose: UP to (9, 17) [score: 229.0]
+[23:34:11.069] [AI] AI analyzing position (9, 17), Height: 3
+[23:34:11.075] [STRATEGY] Top moves: [('UP-LEFT', 230.55555555555554), ('UP', 149.0), ('LEFT', 149.0)]
+[23:34:11.076] [AI] AI chose: UP-LEFT to (8, 16) [score: 230.6]
+[23:34:11.077] [BONUS] AI collected 2 point bonus! Total: 5
+[23:34:12.046] [AI] AI analyzing position (8, 16), Height: 4
+[23:34:12.050] [STRATEGY] Top moves: [('UP', 25.88235294117647), ('UP-LEFT', 25.88235294117647), ('UP-RIGHT', 25.555555555555557)]
+[23:34:12.051] [AI] AI chose: UP to (8, 15) [score: 25.9]
+[23:34:13.358] [AI] AI analyzing position (8, 15), Height: 5
+[23:34:13.361] [STRATEGY] Top moves: [('UP', 26.25), ('UP-LEFT', 26.25), ('UP-RIGHT', 25.88235294117647)]
+[23:34:13.363] [AI] AI chose: UP to (8, 14) [score: 26.2]
+[23:34:14.614] [BONUS] Player collected 2 point bonus! Total: 8
+[23:34:14.614] [AI] AI analyzing position (8, 14), Height: 6
+[23:34:14.617] [STRATEGY] Top moves: [('UP', 26.666666666666668), ('UP-LEFT', 26.666666666666668), ('UP-RIGHT', 26.25)]
+[23:34:14.618] [AI] AI chose: UP to (8, 13) [score: 26.7]
+[23:34:21.269] [AI] AI analyzing position (8, 13), Height: 7
+[23:34:21.272] [STRATEGY] Top moves: [('UP-LEFT', 27.692307692307693), ('UP', 27.142857142857142), ('UP-RIGHT', 26.666666666666668)]
+[23:34:21.274] [AI] AI chose: UP-LEFT to (7, 12) [score: 27.7]
+[23:34:22.531] [AI] AI analyzing position (7, 12), Height: 8
+[23:34:22.534] [STRATEGY] Top moves: [('UP', 28.333333333333336), ('UP-LEFT', 28.333333333333336), ('UP-RIGHT', 27.692307692307693)]
+[23:34:22.535] [AI] AI chose: UP to (7, 11) [score: 28.3]
+[23:34:23.345] [AI] AI analyzing position (7, 11), Height: 9
+[23:34:23.348] [STRATEGY] Top moves: [('UP-LEFT', 30.0), ('UP', 29.090909090909093), ('UP-RIGHT', 28.333333333333336)]
+[23:34:23.349] [AI] AI chose: UP-LEFT to (6, 10) [score: 30.0]
+[23:34:24.630] [AI] AI analyzing position (6, 10), Height: 10
+[23:34:24.632] [STRATEGY] Top moves: [('UP-LEFT', 32.5), ('UP', 30.0), ('UP-RIGHT', 30.0)]
+[23:34:24.633] [AI] AI chose: UP-LEFT to (5, 9) [score: 32.5]
+[23:34:25.461] [AI] AI analyzing position (5, 9), Height: 11
+[23:34:25.463] [STRATEGY] Top moves: [('UP-LEFT', 36.66666666666667), ('UP', 34.285714285714285), ('UP-RIGHT', 31.11111111111111)]
+[23:34:25.464] [AI] AI chose: UP-LEFT to (4, 8) [score: 36.7]
+[23:34:26.343] [AI] AI analyzing position (4, 8), Height: 12
+[23:34:26.345] [STRATEGY] Top moves: [('UP-LEFT', 45.0), ('UP', 40.0), ('UP-RIGHT', 34.285714285714285)]
+[23:34:26.346] [AI] AI chose: UP-LEFT to (3, 7) [score: 45.0]
+[23:34:31.691] [AI] AI analyzing position (3, 7), Height: 13
+[23:34:31.695] [STRATEGY] Top moves: [('UP', 53.333333333333336), ('UP-LEFT', 53.333333333333336), ('LEFT', -35.0)]
+[23:34:31.696] [AI] AI chose: UP to (3, 6) [score: 53.3]
+[23:34:33.613] [AI] AI analyzing position (3, 6), Height: 14
+[23:34:33.617] [STRATEGY] Top moves: [('UP', -480), ('UP-LEFT', -480), ('UP-RIGHT', -480)]
+[23:34:33.617] [AI] AI chose: UP to (3, 5) [score: -480.0]
+[23:34:35.600] [AI] AI analyzing position (3, 5), Height: 15
+[23:34:35.605] [STRATEGY] Top moves: [('UP', -480), ('UP-LEFT', -480), ('UP-RIGHT', -480)]
+[23:34:35.605] [AI] AI chose: UP to (3, 4) [score: -480.0]
+[23:34:37.723] [BONUS] Player collected 5 point bonus! Total: 23
+[23:34:37.725] [AI] AI analyzing position (3, 4), Height: 16
+[23:34:37.728] [STRATEGY] Top moves: [('UP', -480), ('UP-RIGHT', -480), ('LEFT', -560)]
+[23:34:37.728] [AI] AI chose: UP to (3, 3) [score: -480.0]
+[23:34:40.581] [AI] AI analyzing position (3, 3), Height: 17
+[23:34:40.583] [STRATEGY] Top moves: [('UP', -600), ('UP-LEFT', -600), ('UP-RIGHT', -600)]
+[23:34:40.585] [AI] AI chose: UP to (3, 2) [score: -600.0]
+[23:34:41.398] [AI] AI analyzing position (3, 2), Height: 18
+[23:34:41.399] [STRATEGY] Top moves: [('UP', -600), ('UP-LEFT', -600), ('UP-RIGHT', -600)]
+[23:34:41.400] [AI] AI chose: UP to (3, 1) [score: -600.0]
+[23:34:43.249] [WIN] PLAYER REACHED THE TOP!
+[23:34:43.250] [AI] AI analyzing position (3, 1), Height: 19
+[23:34:43.251] [AI] WINNING MOVE FOUND: UP!
+[23:34:43.251] [WIN] AI REACHED THE TOP!
